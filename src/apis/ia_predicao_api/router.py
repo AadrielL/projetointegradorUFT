@@ -157,6 +157,26 @@ class TranscricaoAudioRequest(BaseModel):
     mime_type: Optional[str] = Field("audio/webm", description="MIME type do áudio")
 
 
+class GuiaNavegacaoRequest(BaseModel):
+    comando: str = Field(..., description="Comando de voz falado pelo usuário")
+    aba_atual: Optional[str] = Field("painel", description="Aba atual que o usuário está visualizando")
+
+
+@router.post("/api/v1/agentes/guia-navegacao-voz")
+def consultar_guia_navegacao_voz(
+    req: GuiaNavegacaoRequest,
+    usuario: Optional[Usuario] = Depends(obter_usuario_logado),
+):
+    """
+    Agente Guia Oficial do SITRIB Palmas:
+    Processa comandos de voz com inteligência artificial generativa (Gemini),
+    executa navegação pelas abas, responde dúvidas, orienta e desativa sob comando.
+    """
+    from src.services.gemini_service import ServicoGemini
+    gemini = ServicoGemini()
+    return gemini.processar_guia_navegacao_voz(req.comando, req.aba_atual or "painel")
+
+
 @router.post("/api/v1/agentes/transcrever-audio")
 def transcrever_audio_voz(
     req: TranscricaoAudioRequest,

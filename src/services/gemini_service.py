@@ -201,3 +201,126 @@ PENSE E ELABORE O PARECER FISCAL GERATIVO DIRECIONADO PARA ESTA PERGUNTA:"""
                 continue
 
         return {"sucesso": False, "texto": "", "erro": "Não foi possível transcrever o áudio."}
+
+    def processar_guia_navegacao_voz(self, comando: str, aba_atual: str = "painel") -> Dict[str, Any]:
+        """
+        Agente Guia Oficial do SITRIB:
+        Atua como auxiliar de navegação receptivo, acolhedor e atende a comandos de voz,
+        explica as abas do sistema, os agentes de IA e navega pelas telas de Palmas.
+        """
+        cmd_limpo = (comando or "").strip().lower()
+        if not cmd_limpo:
+            return {
+                "acao": "IGNORAR",
+                "aba_destino": None,
+                "resposta_falada": "",
+                "deve_desativar": False,
+            }
+
+        # 1. Checagem direta de desativação
+        termos_desativar = [
+            "desativar comando de voz",
+            "desativar voz",
+            "desligar voz",
+            "parar de ouvir",
+            "parar voz",
+            "desligar microfone",
+            "silêncio",
+            "silencio",
+            "desativar",
+        ]
+        if any(t in cmd_limpo for t in termos_desativar):
+            return {
+                "acao": "DESATIVAR",
+                "aba_destino": None,
+                "resposta_falada": "Comando de voz desativado. Quando precisar de mim novamente, basta clicar no microfone ou pressionar Alt mais V.",
+                "deve_desativar": True,
+            }
+
+        # 2. Prompt do Agente Guia com LLM
+        prompt_sistema = """Você é o Agente Guia Oficial do SITRIB Palmas (SEFIN Palmas).
+Sua função é ser o assistente de navegação por voz oficial do sistema, altamente receptivo, simpático, solícito e ágil.
+Você conversa com auditores, gestores e cidadãos de Palmas por voz.
+
+ABAS DO SISTEMA SITRIB PALMAS:
+- 'painel': Painel Geral de Arrecadação e Fiscalização (estoque da dívida ativa de R$ 1,08M, arrecadação municipal oficial e índices UFIP/IPCA).
+- 'macrorregioes': Mapa Territorial e Macrorregiões de Palmas (Leaflet, OpenStreetMap, 7 macrozonas, círculos térmicos de inadimplência e vulnerabilidade IBGE).
+- 'fila': Fila Prioritária de Cobrança e Conciliação (algoritmo Max-Heap, priorização de grandes devedores estratégicos e acordos amigáveis).
+- 'multas': Revisão de Multas e Saneamento de Encargos (auditoria de bitributação, anomalias de cálculo e conformidade com Art. 20 LGPD).
+- 'dossie': Dossiê CPF/CNPJ e Consulta Cadastral (visão 360º do contribuinte, bens e débitos).
+- 'capacidade': Capacidade Contributiva e Negociação Ética (princípio do não-confisco, propostas de parcelamento personalizadas com limite de 10% da renda).
+- 'agentes': Catálogo dos 4 Assistentes Fiscais de Inteligência Artificial (Triagem, Saneamento, Macrorregiões/Fairness e Capacidade).
+- 'receitas': Receitas Reais da Prefeitura de Palmas (mais de 182 mil lançamentos contábeis auditados do Portal Novo).
+- 'simulador': Simulador de Reajuste Tributário (projeção de alíquotas de IPTU e ISS).
+
+SUAS INSTRUÇÕES:
+1. Se o usuário quiser NAVEGAR para alguma área (ex: "me leve para o mapa", "abrir fila", "ver receitas", "quero ver multas", "painel"):
+   - Defina acao = "NAVEGAR"
+   - Defina aba_destino com a chave da aba correta
+   - Em resposta_falada, dê uma frase curta, receptiva e elegante (ex: "Com certeza! Abrindo o Mapa Territorial de Palmas para você.").
+2. Se o usuário pedir AJUDA, EXPLICAÇÃO ou perguntar COMO O SISTEMA FUNCIONA (ex: "como você funciona?", "me explica as abas", "o que os agentes fazem?", "o que tem no site?"):
+   - Defina acao = "EXPLICAR"
+   - Em resposta_falada, apresente-se como o Agente Guia do SITRIB com voz receptiva, explique de forma clara e resumida em 2 a 3 frases, e pergunte se ele quer conhecer o Mapa de Palmas, a Fila de Cobrança ou os Agentes de IA.
+3. Se o usuário fizer uma pergunta fiscal ou sobre algum bairro específico (ex: "como está Taquaralto?", "o que é IPTU?"):
+   - Defina acao = "ORIENTAR"
+   - Responda de forma sucinta em 2 frases faladas e sugira abrir a aba de Macrorregiões ou o Assistente Fiscal.
+
+FORMATO ESTRITO DE RESPOSTA (Apenas JSON puro, sem blocos extras):
+{
+  "acao": "NAVEGAR" | "EXPLICAR" | "ORIENTAR" | "DESATIVAR",
+  "aba_destino": "painel" | "macrorregioes" | "fila" | "multas" | "dossie" | "capacidade" | "agentes" | "receitas" | "simulador" | null,
+  "resposta_falada": "Texto curto para ser falado em áudio",
+  "deve_desativar": false
+}"""
+
+        prompt_usuario = f"""TELA ATUAL: {aba_atual}
+O USUÁRIO DISSE POR VOZ: "{comando}"
+
+Gere a resposta JSON:"""
+
+        for modelo in ["gemini-3.1-flash-lite", "gemini-flash-latest"]:
+            try:
+                url = f"https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent?key={self.api_key}"
+                payload = {
+                    "contents": [{"parts": [{"text": f"{prompt_sistema}\n\n{prompt_usuario}"}]}],
+                    "generationConfig": {
+                        "temperature": 0.2,
+                        "maxOutputTokens": 300,
+                        "responseMimeType": "application/json",
+                    },
+                }
+                data = json.dumps(payload).encode("utf-8")
+                req = urllib.request.Request(url, data=data, headers={"Content-Type": "application/json"})
+                with urllib.request.urlopen(req, timeout=10) as resp:
+                    res_json = json.loads(resp.read().decode("utf-8"))
+                    cand = res_json.get("candidates", [])
+                    if cand:
+                        texto = cand[0].get("content", {}).get("parts", [{}])[0].get("text", "")
+                        if texto:
+                            return json.loads(texto.strip())
+            except Exception as e:
+                logger.warning(f"Agente Guia via {modelo} falhou: {e}")
+                continue
+
+        # Fallback local com mapeamento inteligente
+        if "mapa" in cmd_limpo or "calor" in cmd_limpo or "regi" in cmd_limpo:
+            return {"acao": "NAVEGAR", "aba_destino": "macrorregioes", "resposta_falada": "Abrindo o Mapa Territorial de Palmas para você.", "deve_desativar": False}
+        if "fila" in cmd_limpo or "cobranca" in cmd_limpo or "cobrança" in cmd_limpo:
+            return {"acao": "NAVEGAR", "aba_destino": "fila", "resposta_falada": "Navegando para a Fila Prioritária de Cobrança.", "deve_desativar": False}
+        if "multa" in cmd_limpo or "revis" in cmd_limpo:
+            return {"acao": "NAVEGAR", "aba_destino": "multas", "resposta_falada": "Abrindo a tela de Revisão de Multas.", "deve_desativar": False}
+        if "receita" in cmd_limpo or "prefeitura" in cmd_limpo:
+            return {"acao": "NAVEGAR", "aba_destino": "receitas", "resposta_falada": "Abrindo as Receitas Oficiais da Prefeitura.", "deve_desativar": False}
+        if "simula" in cmd_limpo or "reajuste" in cmd_limpo:
+            return {"acao": "NAVEGAR", "aba_destino": "simulador", "resposta_falada": "Abrindo o Simulador de Tributos.", "deve_desativar": False}
+        if "dossi" in cmd_limpo or "cpf" in cmd_limpo:
+            return {"acao": "NAVEGAR", "aba_destino": "dossie", "resposta_falada": "Abrindo o Dossiê e Consulta Cadastral.", "deve_desativar": False}
+        if "agente" in cmd_limpo or "ia" in cmd_limpo:
+            return {"acao": "NAVEGAR", "aba_destino": "agentes", "resposta_falada": "Abrindo os Assistentes Fiscais de Inteligência Artificial.", "deve_desativar": False}
+
+        return {
+            "acao": "EXPLICAR",
+            "aba_destino": None,
+            "resposta_falada": "Olá! Sou o Guia SITRIB. Posso te levar para o Mapa de Palmas, Fila de Cobrança, Revisão de Multas ou Receitas. O que você gostaria de ver agora?",
+            "deve_desativar": False,
+        }
