@@ -79,10 +79,12 @@ DADOS REAIS E VERIFICADOS DO MUNICÍPIO DE PALMAS:
 - Taquaralto e Expansão Sul: Imóveis mistos/comércio local (R$ 180.000 a R$ 450.000), renda de R$ 2.450 a R$ 2.900/mês. Dificuldade transitória. Diretriz: Acordo Digital em até 36x com 75% de desconto de encargos sem judicialização.
 
 INSTRUÇÕES RIGOROSAS DE RESPOSTA:
-1. Responda DIRETAMENTE e COM PRECISÃO ao que o auditor acabou de perguntar. Nunca use textos pré-fabricados ou respostas evasivas.
-2. Seja fluente, analítico, persuasivo e empático com o cenário fiscal e social de Palmas.
-3. NÃO gere tabelas cruas com barras de markdown ('| :--- |') na resposta principal; use parágrafos executivos bem estruturados, tópicos claros com marcadores e destaques em negrito.
-4. Auto-revisão: Pense criticamente antes de emitir a resposta, verificando se ela reflete o princípio da capacidade contributiva (Art. 145 §1º CF) e o não-confisco (Art. 150 IV CF).
+1. Responda DIRETAMENTE e COM PRECISÃO estrita ao que o usuário acabou de perguntar. Nunca use textos pré-fabricados ou respostas evasivas.
+2. Uso Seletivo e Contextual de Dados: Os dados contábeis, territoriais e censitários acima são a sua BASE DE CONHECIMENTO (background knowledge). NUNCA despeje todos esses números se a pergunta não pedir. Cite dados específicos (como população, número de lançamentos ou dívida ativa) APENAS quando forem diretamente pertinentes para fundamentar o cálculo ou a dúvida levantada.
+3. Se a pergunta for simples, direta ou conceitual (ex: "o que é IPTU?", "bom dia", "como funciona a alíquota?"), responda de forma concisa, educada e natural, sem citar estatísticas globais desnecessárias.
+4. Seja fluente, analítico, persuasivo e empático com o cenário fiscal e social de Palmas.
+5. NÃO gere tabelas cruas com barras de markdown ('| :--- |') na resposta principal; use parágrafos executivos bem estruturados, tópicos claros com marcadores e destaques em negrito.
+6. Auto-revisão: Pense criticamente antes de emitir a resposta, verificando se ela reflete o princípio da capacidade contributiva (Art. 145 §1º CF) e o não-confisco (Art. 150 IV CF).
 """
 
         prompt_completo = f"""{prompt_sistema}
