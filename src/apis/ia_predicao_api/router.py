@@ -152,6 +152,28 @@ class ChatAssistenteRequest(BaseModel):
     historico: Optional[list] = Field(default_factory=list)
 
 
+class TranscricaoAudioRequest(BaseModel):
+    audio_base64: str = Field(..., description="Áudio gravado em base64")
+    mime_type: Optional[str] = Field("audio/webm", description="MIME type do áudio")
+
+
+@router.post("/api/v1/agentes/transcrever-audio")
+def transcrever_audio_voz(
+    req: TranscricaoAudioRequest,
+    usuario: Optional[Usuario] = Depends(obter_usuario_logado),
+):
+    """
+    Transcreve áudio de voz gravado em qualquer aparelho (celular Android, iPhone iOS, Chrome, Edge, Safari, Firefox)
+    utilizando a inteligência multimodal do Gemini.
+    """
+    from src.services.gemini_service import ServicoGemini
+    gemini = ServicoGemini()
+    resultado = gemini.transcrever_audio(req.audio_base64, req.mime_type or "audio/webm")
+    if not resultado.get("sucesso"):
+        raise HTTPException(status_code=400, detail=resultado.get("erro", "Falha na transcrição do áudio"))
+    return resultado
+
+
 @router.post("/api/v1/agentes/chat-assistente-fiscal")
 def conversar_com_assistente_fiscal(
     req: ChatAssistenteRequest,

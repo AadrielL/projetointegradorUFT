@@ -142,3 +142,62 @@ PENSE E ELABORE O PARECER FISCAL GERATIVO DIRECIONADO PARA ESTA PERGUNTA:"""
                     return parts[0].get("text", "").strip()
 
         raise RuntimeError(f"Resposta vazia da API do Gemini ({modelo})")
+
+    def transcrever_audio(self, audio_base64: str, mime_type: str = "audio/webm") -> Dict[str, Any]:
+        """
+        Transcreve áudio gravado em qualquer aparelho (celular, tablet ou desktop)
+        utilizando a inteligência multimodal do Gemini.
+        """
+        prompt = (
+            "Transcreva com máxima precisão o que foi falado neste áudio em português do Brasil. "
+            "Retorne estritamente as palavras faladas pelo usuário, sem aspas, sem pontuações artificiais "
+            "e sem nenhum texto explicativo adicional."
+        )
+
+        # Trata mime_types comuns enviados por navegadores
+        mime_limpo = mime_type.split(";")[0].strip() or "audio/webm"
+
+        payload = {
+            "contents": [
+                {
+                    "parts": [
+                        {
+                            "inlineData": {
+                                "mimeType": mime_limpo,
+                                "data": audio_base64,
+                            }
+                        },
+                        {"text": prompt},
+                    ]
+                }
+            ],
+            "generationConfig": {
+                "temperature": 0.1,
+                "maxOutputTokens": 512,
+            },
+        }
+
+        data = json.dumps(payload).encode("utf-8")
+
+        for modelo in ["gemini-2.5-flash", "gemini-flash-latest", "gemini-3.1-flash-lite"]:
+            try:
+                url = f"https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent?key={self.api_key}"
+                req = urllib.request.Request(
+                    url,
+                    data=data,
+                    headers={"Content-Type": "application/json"}
+                )
+                with urllib.request.urlopen(req, timeout=15) as response:
+                    res_json = json.loads(response.read().decode("utf-8"))
+                    candidates = res_json.get("candidates", [])
+                    if candidates:
+                        parts = candidates[0].get("content", {}).get("parts", [])
+                        if parts:
+                            texto = parts[0].get("text", "").strip()
+                            if texto:
+                                return {"sucesso": True, "texto": texto, "modelo": modelo}
+            except Exception as e:
+                logger.warning(f"Transcrição com {modelo} falhou: {e}")
+                continue
+
+        return {"sucesso": False, "texto": "", "erro": "Não foi possível transcrever o áudio."}
