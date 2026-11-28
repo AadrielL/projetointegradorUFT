@@ -15,7 +15,17 @@ Acesse a pasta [`docs/guias_sprints/`](file:///C:/Users/morai/projetointegradorU
 * [📘 **Guia da Sprint 2: Estruturas de Dados & SQLite**](file:///C:/Users/morai/projetointegradorUFT/docs/guias_sprints/Guia_Sprint_2.md) — Tabela Hash $O(1)$, Max-Heap $O(\log n)$, Grafo de Vínculos e primeira persistência relacional.
 * [📘 **Guia da Sprint 3: Frontend & APIs da Prefeitura**](file:///C:/Users/morai/projetointegradorUFT/docs/guias_sprints/Guia_Sprint_3.md) — Lançamento do React/Vite, ingestão das 182k receitas do Portal Novo e a Armadilha 5.4.
 * [📘 **Guia da Sprint 4: IA, Microsserviços & MVP**](file:///C:/Users/morai/projetointegradorUFT/docs/guias_sprints/Guia_Sprint_4.md) — Modelos Random Forest, 4 Agentes Estritos, LLM Google Gemini com ReAct e Mapa Leaflet.
-* [📁 **PDFs Individuais de Orientações da Sprint 4**](file:///C:/Users/morai/projetointegradorUFT/docs/guias_sprint4) — Guias em PDF para cada membro da equipe.
+* [📘 **Guia da Sprint 5: Governança, Ética, Fairness & IPTU Social**](file:///C:/Users/morai/projetointegradorUFT/docs/guias_sprints/Guia_Sprint_5.md) — Model Card, RIA, salvaguarda do IPTU Social e conformidade LGPD.
+* [📁 **PDFs Oficiais de Guias das Sprints**](file:///C:/Users/morai/projetointegradorUFT/docs/guias_sprints) — Guias formais em PDF (Sprint 3, Sprint 4 e Sprint 5 de Adriel Morais).
+
+---
+
+### 2. 🛡️ Governança, Ética em IA, Model Card & Relatório de Impacto (Sprint 5)
+Conforme as exigências do Módulo 7 (Ética em Dados, Impactos Sociais e LGPD):
+* [📋 **Model Card Oficial: SITRIB-Recupera v1.0**](file:///C:/Users/morai/projetointegradorUFT/docs/MODEL_CARD.md) — Documentação técnica no formato Mitchell et al. (2019), limites operacionais e usos proibidos.
+* [🛡️ **Relatório de Impacto Algorítmico (RIA)**](file:///C:/Users/morai/projetointegradorUFT/docs/RELATORIO_IMPACTO_ALGORITMICO.md) — Mapeamento LGPD com base legal, testes matemáticos de Fairness (Paridade Demográfica e Igualdade de Oportunidade) e Explicabilidade Art. 20 (SHAP).
+* [🧪 **Suíte de Testes Automatizados do IPTU Social**](file:///C:/Users/morai/projetointegradorUFT/tests/test_iptu_social_fairness.py) — Comprovação automatizada da exclusão dos grupos vulneráveis da fila de cobrança coercitiva.
+* [🍪 **Banner de Consentimento de Cookies & Termos LGPD**](file:///C:/Users/morai/projetointegradorUFT/frontend/src/components/CookieConsentBanner.tsx) — Gestão de cookies e modal interativo no frontend.
 
 ---
 

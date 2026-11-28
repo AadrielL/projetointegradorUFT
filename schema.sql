@@ -17,6 +17,8 @@ CREATE TABLE IF NOT EXISTS contribuinte (
     email VARCHAR(100),
     telefone VARCHAR(20),
     endereco_correspondencia VARCHAR(255),
+    beneficiario_iptu_social BOOLEAN DEFAULT FALSE,
+    categoria_protegida VARCHAR(50) DEFAULT 'NENHUMA',
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 

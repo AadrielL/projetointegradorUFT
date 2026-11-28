@@ -33,7 +33,17 @@ class RepositorioPostgreSQL:
         self.engine: Engine = criar_engine_postgres(self.database_url)
         self.modo_ativo = "PostgreSQL"
         inicializar_schema_postgres(self.engine)
+        self._garantir_migracoes_schema()
         self._garantir_dados_iniciais()
+
+    def _garantir_migracoes_schema(self) -> None:
+        """Garante a aplicação de colunas de Governança Ética e IPTU Social (Sprint 5)."""
+        try:
+            with self.engine.begin() as conn:
+                conn.execute(text("ALTER TABLE contribuinte ADD COLUMN IF NOT EXISTS beneficiario_iptu_social BOOLEAN DEFAULT FALSE;"))
+                conn.execute(text("ALTER TABLE contribuinte ADD COLUMN IF NOT EXISTS categoria_protegida VARCHAR(50) DEFAULT 'NENHUMA';"))
+        except Exception:
+            pass
 
     def _garantir_dados_iniciais(self) -> None:
         """Se o banco PostgreSQL estiver vazio, popula automaticamente as seeds cadastrais e os CSVs brutos da Prefeitura existentes em data/bruto."""
@@ -85,6 +95,8 @@ class RepositorioPostgreSQL:
                         "email": row["email"],
                         "telefone": row["telefone"],
                         "tipo_pessoa": row["tipo_pessoa"],
+                        "beneficiario_iptu_social": bool(row.get("beneficiario_iptu_social", False)),
+                        "categoria_protegida": row.get("categoria_protegida", "NENHUMA"),
                     }
         return None
 
@@ -206,6 +218,8 @@ class RepositorioPostgreSQL:
                     "email": r["email"],
                     "telefone": r["telefone"],
                     "tipo_pessoa": r["tipo_pessoa"],
+                    "beneficiario_iptu_social": bool(r.get("beneficiario_iptu_social", False)),
+                    "categoria_protegida": r.get("categoria_protegida", "NENHUMA"),
                 }
                 for r in rows
             }

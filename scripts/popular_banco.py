@@ -40,15 +40,20 @@ def popular_banco_postgres(engine: Engine) -> dict:
     inicializar_schema_postgres(engine)
 
     with engine.begin() as conn:
+        conn.execute(text("ALTER TABLE contribuinte ADD COLUMN IF NOT EXISTS beneficiario_iptu_social BOOLEAN DEFAULT FALSE;"))
+        conn.execute(text("ALTER TABLE contribuinte ADD COLUMN IF NOT EXISTS categoria_protegida VARCHAR(50) DEFAULT 'NENHUMA';"))
         conn.execute(text("TRUNCATE TABLE processo, divida, imovel, contribuinte RESTART IDENTITY CASCADE;"))
 
         id_contribuinte_por_cpf = {}
         for c in CONTRIBUINTES_SEED:
             res = conn.execute(
                 text(
-                    """INSERT INTO contribuinte (cpf_cnpj, nome, tipo_pessoa, email, telefone)
-                       VALUES (:cpf, :nome, :tipo, :email, :tel)
-                       ON CONFLICT (cpf_cnpj) DO UPDATE SET nome = EXCLUDED.nome
+                    """INSERT INTO contribuinte (cpf_cnpj, nome, tipo_pessoa, email, telefone, beneficiario_iptu_social, categoria_protegida)
+                       VALUES (:cpf, :nome, :tipo, :email, :tel, :iptu_soc, :cat_prot)
+                       ON CONFLICT (cpf_cnpj) DO UPDATE SET 
+                           nome = EXCLUDED.nome,
+                           beneficiario_iptu_social = EXCLUDED.beneficiario_iptu_social,
+                           categoria_protegida = EXCLUDED.categoria_protegida
                        RETURNING id_contribuinte"""
                 ),
                 {
@@ -57,6 +62,8 @@ def popular_banco_postgres(engine: Engine) -> dict:
                     "tipo": c.get("tipo_pessoa", "FISICA"),
                     "email": c["email"],
                     "tel": c["telefone"],
+                    "iptu_soc": c.get("beneficiario_iptu_social", False),
+                    "cat_prot": c.get("categoria_protegida", "NENHUMA"),
                 },
             ).fetchone()
             id_contribuinte_por_cpf[c["cpf_cnpj"]] = res[0]

@@ -224,6 +224,35 @@ CONTRIBUINTES_SEED: List[Dict[str, Any]] = [
         "telefone": "(63) 99222-3040",
         "tipo_pessoa": "FISICA",
     },
+
+    # --- GRUPOS PROTEGIDOS / IPTU SOCIAL (SPRINT 5 — ÉTICA E FAIRNESS) ---
+    {
+        "nome": "Sebastiana Alves dos Santos (IPTU Social)",
+        "cpf_cnpj": "321.654.987-11",
+        "email": "sebastiana.social@resolvepalmas.gov.br",
+        "telefone": "(63) 98400-1122",
+        "tipo_pessoa": "FISICA",
+        "beneficiario_iptu_social": True,
+        "categoria_protegida": "IDOSO_BAIXA_RENDA",
+    },
+    {
+        "nome": "Raimundo Nonato Ferreira (IPTU Social)",
+        "cpf_cnpj": "654.321.789-22",
+        "email": "raimundo.social@resolvepalmas.gov.br",
+        "telefone": "(63) 98400-3344",
+        "tipo_pessoa": "FISICA",
+        "beneficiario_iptu_social": True,
+        "categoria_protegida": "PCD_BAIXA_RENDA",
+    },
+    {
+        "nome": "Francisca Lima Bezerra (IPTU Social)",
+        "cpf_cnpj": "741.852.963-33",
+        "email": "francisca.social@resolvepalmas.gov.br",
+        "telefone": "(63) 98400-5566",
+        "tipo_pessoa": "FISICA",
+        "beneficiario_iptu_social": True,
+        "categoria_protegida": "PENSIONISTA_VULNERAVEL",
+    },
 ]
 
 IMOVEIS_SEED: List[Dict[str, Any]] = [
@@ -420,6 +449,35 @@ IMOVEIS_SEED: List[Dict[str, Any]] = [
         "cpf_cnpj_proprietario": "987.654.321-09",
         "bairro": "208 Sul",
         "cep": "77020-560",
+    },
+
+    # --- IMÓVEIS DE CONTRIBUINTES DO IPTU SOCIAL (VULNERABILIDADE / BAIXA RENDA) ---
+    {
+        "inscricao_cci": "CCI-SOCIAL-TAQUARALTO-01",
+        "endereco": "Setor Sul Taquaralto, Rua 08, Lote 15",
+        "tipo_imovel": "RESIDENCIAL",
+        "valor_venal": 65000.00,
+        "cpf_cnpj_proprietario": "321.654.987-11",
+        "bairro": "Taquaralto",
+        "cep": "77064-008",
+    },
+    {
+        "inscricao_cci": "CCI-SOCIAL-AURENY-02",
+        "endereco": "Jardim Aureny III, Rua 45, Quadra 110, Lote 03",
+        "tipo_imovel": "RESIDENCIAL",
+        "valor_venal": 58000.00,
+        "cpf_cnpj_proprietario": "654.321.789-22",
+        "bairro": "Jardim Aureny III",
+        "cep": "77062-045",
+    },
+    {
+        "inscricao_cci": "CCI-SOCIAL-MORADA-03",
+        "endereco": "Setor Morada do Sol, Rua MS-14, Casa 02",
+        "tipo_imovel": "RESIDENCIAL",
+        "valor_venal": 49000.00,
+        "cpf_cnpj_proprietario": "741.852.963-33",
+        "bairro": "Morada do Sol",
+        "cep": "77066-014",
     },
 ]
 
@@ -638,6 +696,38 @@ DIVIDAS_SEED: List[Dict[str, Any]] = [
         "inscricao_cci": "CCI-BERTAVILLE-05",
         "cpf_cnpj_contribuinte": "789.012.345-67",
         "tipo_tributo": "TAXA_LIXO",
+    },
+
+    # --- DÉBITOS RESIDUAIS DE CONTRIBUINTES DO IPTU SOCIAL (SUSPENSOS/ISENTOS) ---
+    {
+        "codigo_debito": "DEB-2022-IPTU-SOCIAL-SEBASTIANA",
+        "ano_exercicio": 2022,
+        "valor_original": 320.00,
+        "juros_multa": 0.00,
+        "status": "SUSPENSO_IPTU_SOCIAL",
+        "inscricao_cci": "CCI-SOCIAL-TAQUARALTO-01",
+        "cpf_cnpj_contribuinte": "321.654.987-11",
+        "tipo_tributo": "IPTU",
+    },
+    {
+        "codigo_debito": "DEB-2023-IPTU-SOCIAL-RAIMUNDO",
+        "ano_exercicio": 2023,
+        "valor_original": 280.00,
+        "juros_multa": 0.00,
+        "status": "SUSPENSO_IPTU_SOCIAL",
+        "inscricao_cci": "CCI-SOCIAL-AURENY-02",
+        "cpf_cnpj_contribuinte": "654.321.789-22",
+        "tipo_tributo": "IPTU",
+    },
+    {
+        "codigo_debito": "DEB-2023-IPTU-SOCIAL-FRANCISCA",
+        "ano_exercicio": 2023,
+        "valor_original": 210.00,
+        "juros_multa": 0.00,
+        "status": "SUSPENSO_IPTU_SOCIAL",
+        "inscricao_cci": "CCI-SOCIAL-MORADA-03",
+        "cpf_cnpj_contribuinte": "741.852.963-33",
+        "tipo_tributo": "IPTU",
     },
 ]
 

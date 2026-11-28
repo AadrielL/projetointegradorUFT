@@ -106,6 +106,15 @@ def listar_fila_prioridade(
     lista_imoveis = list(banco.imoveis.values()) if isinstance(banco.imoveis, dict) else banco.imoveis
 
     for c in lista_contribuintes:
+        # GUARDRAIL ÉTICO DE GOVERNANÇA SPRINT 5 (E3): PROTEÇÃO DO IPTU SOCIAL
+        # Idosos, aposentados, pensionistas e PCDs de baixa renda (beneficiários do IPTU Social)
+        # são FORMALMENTE EXCLUÍDOS da fila de cobrança coercitiva e do ajuizamento Max-Heap.
+        eh_iptu_social = c.get("beneficiario_iptu_social", False) or c.get("categoria_protegida") in [
+            "IDOSO_BAIXA_RENDA", "PCD_BAIXA_RENDA", "PENSIONISTA_VULNERAVEL", "APOSENTADO"
+        ]
+        if eh_iptu_social:
+            continue
+
         cpf = c["cpf_cnpj"]
         divs = [d for d in banco.dividas if d.get("cpf_cnpj_contribuinte") == cpf]
         procs = [p for p in banco.processos if p.get("cpf_cnpj_contribuinte") == cpf]
@@ -217,6 +226,37 @@ def listar_fila_prioridade(
         resultado.sort(key=lambda x: x["valor_total"], reverse=True)
 
     return resultado
+
+
+@router.get("/api/v1/cobranca/protegidos-iptu-social")
+def listar_protegidos_iptu_social(
+    usuario: Optional[Usuario] = Depends(obter_usuario_logado),
+):
+    """
+    ENTREGÁVEL E3 (SPRINT 5): Proteção do IPTU Social no Código.
+    Retorna os contribuintes em situação de vulnerabilidade formalmente excluídos
+    da cobrança coercitiva e do ajuizamento, garantindo justiça distributiva (Fairness).
+    """
+    lista_contribuintes = (
+        list(banco.contribuintes.values())
+        if isinstance(banco.contribuintes, dict)
+        else banco.contribuintes
+    )
+    protegidos = []
+    for c in lista_contribuintes:
+        eh_iptu_social = c.get("beneficiario_iptu_social", False) or c.get("categoria_protegida") in [
+            "IDOSO_BAIXA_RENDA", "PCD_BAIXA_RENDA", "PENSIONISTA_VULNERAVEL", "APOSENTADO"
+        ]
+        if eh_iptu_social:
+            protegidos.append({
+                "cpf_cnpj": c["cpf_cnpj"],
+                "nome": c["nome"],
+                "categoria_protegida": c.get("categoria_protegida", "VULNERABILIDADE_SOCIAL"),
+                "status_protecao": "EXCLUIDO_DE_COBRANCA_COERCITIVA",
+                "amparo_legal": "Lei Municipal nº 1.954/Palmas (IPTU Social) e Art. 7º LGPD",
+                "acao_social_recomendada": "Isenção Automática / Remissão Assistida via Resolve Palmas",
+            })
+    return protegidos
 
 
 @router.post("/api/v1/tributos/simular-reajuste")
