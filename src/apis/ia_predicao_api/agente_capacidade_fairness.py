@@ -16,11 +16,14 @@ FUNCIONALIDADES AVANÇADAS DE APOIO À DECISÃO PARA O AUDITOR DA SEFIN PALMAS:
      do Portal Novo quanto da carteira regional de débitos), respeitando 100% a LGPD (Blind Inference).
 """
 
+import logging
 from datetime import datetime
 from typing import Any, Dict, List, Literal, Optional
 from pydantic import BaseModel, Field
 
 from src.apis.deps import banco, predicao_service
+
+logger = logging.getLogger("sitrib.agente_fairness")
 
 # Mapeamento Oficial das 7 Macrorregiões Fiscais de Palmas/TO (Calibrado com IBGE 1721000)
 MACRORREGIOES_PALMAS: Dict[str, Dict[str, Any]] = {
@@ -1290,8 +1293,11 @@ class AgenteCapacidadeFairness:
             )
             if gemini_out.get("sucesso") and gemini_out.get("resposta"):
                 resposta_final = gemini_out["resposta"]
-        except Exception:
-            pass
+                logger.info(f"Resposta gerada com sucesso via Gemini ({gemini_out.get('modelo_usado')})")
+            else:
+                logger.warning(f"Gemini não retornou texto; mantendo resposta factual do agente local.")
+        except Exception as exc_gemini:
+            logger.error(f"Exceção ao invocar LLM Gemini: {exc_gemini}")
 
         # -------------------------------------------------------------
         # CICLO ReAct: MONTAGEM E RETORNO ESTRITAMENTE AUDITÁVEL
