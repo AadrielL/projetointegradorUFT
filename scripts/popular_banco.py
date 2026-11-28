@@ -147,9 +147,126 @@ def popular_banco(engine_ou_conn: Engine) -> dict:
     return popular_banco_postgres(engine)
 
 
+def executar_populacao_continua(
+    duracao_minutos: float = 30.0,
+    intervalo_segundos: int = 120,
+    coletar_tudo: bool = False,
+    database_url: Optional[str] = None,
+) -> None:
+    """
+    Executa a carga e sincronização autônoma contínua do banco PostgreSQL por um tempo determinado (padrão: 30 minutos).
+    Mantém o pipeline ETL ativo, monitorando novas receitas e atualizando indicadores fiscais.
+    """
+    import time
+    from datetime import datetime
+
+    tempo_inicio = time.time()
+    tempo_limite = tempo_inicio + (duracao_minutos * 60)
+    ciclo = 1
+
+    print("=" * 80)
+    print(f"🚀 INICIANDO SCRIPT DE POPULAÇÃO E MONITORAMENTO AUTÔNOMO SITRIB — {duracao_minutos:.0f} MINUTOS")
+    print(f"Início: {datetime.now().strftime('%d/%m/%Y %H:%M:%S')} | Intervalo entre ciclos: {intervalo_segundos}s")
+    print("=" * 80)
+
+    engine = criar_engine_postgres(database_url)
+    from src.coleta.coletor_prefeitura import ColetorSefinPalmasDual
+    from src.repositories.postgres_repository import RepositorioPostgreSQL
+
+    repo = RepositorioPostgreSQL(database_url=database_url)
+    coletor = ColetorSefinPalmasDual()
+
+    while time.time() < tempo_limite:
+        agora = time.time()
+        decorrido = int(agora - tempo_inicio)
+        restante = max(0, int(tempo_limite - agora))
+
+        m_dec, s_dec = divmod(decorrido, 60)
+        m_rest, s_rest = divmod(restante, 60)
+
+        print(f"\n[CICLO #{ciclo:02d}] Horário: {datetime.now().strftime('%H:%M:%S')} | Decorrido: {m_dec:02d}m{s_dec:02d}s | Restante: {m_rest:02d}m{s_rest:02d}s")
+
+        # 1. Popula e assegura integridade cadastral de contribuintes, imóveis, dívidas e processos
+        totais = popular_banco_postgres(engine)
+        print(f"  -> Tabelas de Dívida Ativa sincronizadas: {totais}")
+
+        # 2. Ingestão e sincronização das APIs da Prefeitura
+        max_pag = None if coletar_tudo else 5
+        try:
+            print(f"  -> Ingestão Portal Novo (sgreceitas/listar - max_pag={max_pag or 'TODAS'})...")
+            rec = coletor.consumir_portal_novo(recurso="receitas", tamanho_pagina=1000, max_paginas=max_pag)
+            qtd_rec = repo.inserir_receitas_portal_novo_em_lote(rec, limpar_antes=(ciclo == 1))
+            print(f"     [OK] {qtd_rec} receitas municipais gravadas/auditadas.")
+        except Exception as e:
+            print(f"     [AVISO] Ingestão Portal Novo em modo resiliente: {e}")
+
+        try:
+            print(f"  -> Ingestão API Antiga (arrecadacao - max_pag={max_pag or 'TODAS'})...")
+            hist = coletor.consumir_api_antiga(endpoint="arrecadacao", max_paginas=max_pag)
+            qtd_ant = repo.inserir_historico_api_antiga_em_lote(hist, endpoint_origem="arrecadacao", limpar_antes=(ciclo == 1))
+            print(f"     [OK] {qtd_ant} lançamentos históricos gravados.")
+        except Exception as e:
+            print(f"     [AVISO] Ingestão API Antiga em modo resiliente: {e}")
+
+        # 3. Estatísticas de saúde do PostgreSQL
+        with engine.connect() as conn:
+            contagem = {
+                t: conn.execute(text(f"SELECT COUNT(*) FROM {t}")).scalar() or 0
+                for t in ("contribuinte", "imovel", "divida", "processo", "prefeitura_receitas", "prefeitura_historico_api_antiga")
+            }
+            soma_arrecadado = conn.execute(
+                text("SELECT COALESCE(SUM(valor_arrecado_periodo), 0) FROM prefeitura_receitas WHERE nivel_hierarquico = 1")
+            ).scalar() or 0.0
+
+        print(f"  -> Saúde do Banco: {contagem}")
+        print(f"  -> Total Arrecadado Líquido (Nível 1 - Sem Armadilha 5.4): R$ {float(soma_arrecadado):,.2f}")
+
+        # Verifica se ainda há tempo para aguardar o próximo ciclo
+        tempo_atual = time.time()
+        if tempo_atual >= tempo_limite:
+            break
+
+        tempo_espera = min(intervalo_segundos, int(tempo_limite - tempo_atual))
+        print(f"  -> Aguardando {tempo_espera}s para o próximo ciclo de sincronização...")
+        try:
+            time.sleep(tempo_espera)
+        except KeyboardInterrupt:
+            print("\n[INTERRUPÇÃO] Execução autônoma interrompida pelo usuário.")
+            return
+
+        ciclo += 1
+
+    print("\n" + "=" * 80)
+    print(f"✅ SUCESSO: SCRIPT CONCLUIU OS {duracao_minutos:.0f} MINUTOS DE EXECUÇÃO AUTÔNOMA!")
+    print(f"Total de ciclos de sincronização executados: {ciclo}")
+    print(f"Término: {datetime.now().strftime('%d/%m/%Y %H:%M:%S')}")
+    print("=" * 80)
+
+
 def main() -> None:
-    coletar_prefeitura = "--sem-api" not in sys.argv
-    coletar_tudo_182k = "--coletar-tudo" in sys.argv
+    import argparse
+
+    parser = argparse.ArgumentParser(description="Popular e sincronizar banco PostgreSQL do SITRIB.")
+    parser.add_argument("--duracao", type=float, default=0.0, help="Duração da execução contínua em minutos (ex: --duracao 30).")
+    parser.add_argument("--intervalo", type=int, default=120, help="Intervalo em segundos entre ciclos na execução contínua (padrão: 120s).")
+    parser.add_argument("--sem-api", action="store_true", help="Não consome as APIs externas da Prefeitura.")
+    parser.add_argument("--coletar-tudo", action="store_true", help="Consome todas as 182k+ receitas sem limite de páginas.")
+    parser.add_argument("--loop-30min", action="store_true", help="Atalho para rodar continuamente por 30 minutos.")
+
+    args = parser.parse_args()
+
+    duracao = 30.0 if args.loop_30min else args.duracao
+
+    if duracao > 0:
+        executar_populacao_continua(
+            duracao_minutos=duracao,
+            intervalo_segundos=args.intervalo,
+            coletar_tudo=args.coletar_tudo,
+        )
+        return
+
+    coletar_prefeitura = not args.sem_api
+    coletar_tudo_182k = args.coletar_tudo
 
     engine = criar_engine_postgres()
     totais = popular_banco_postgres(engine)
