@@ -297,12 +297,13 @@ class RepositorioPostgreSQL:
                 for r in rows
             ]
 
-    def listar_debitos_completos(self) -> List[Dict[str, Any]]:
+    def listar_debitos_completos(self, limite: Optional[int] = 5000) -> List[Dict[str, Any]]:
         """Retorna visão consolidada (LEFT JOIN) de todas as dívidas com imóvel, contribuinte e processo."""
+        clausula_limite = f"LIMIT {int(limite)}" if limite else ""
         with self.engine.connect() as conn:
             rows = conn.execute(
                 text(
-                    """SELECT
+                    f"""SELECT
                            d.id_divida,
                            d.exercicio_ano,
                            d.valor_original,
@@ -328,7 +329,9 @@ class RepositorioPostgreSQL:
                        FROM divida d
                        JOIN imovel i ON i.id_imovel = d.id_imovel
                        JOIN contribuinte c ON c.id_contribuinte = i.id_contribuinte
-                       LEFT JOIN processo p ON p.id_divida = d.id_divida"""
+                       LEFT JOIN processo p ON p.id_divida = d.id_divida
+                       ORDER BY d.id_divida ASC
+                       {clausula_limite}"""
                 )
             ).mappings().all()
             resultado: List[Dict[str, Any]] = []

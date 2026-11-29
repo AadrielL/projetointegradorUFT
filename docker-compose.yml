@@ -44,6 +44,7 @@ services:
     ports:
       - "8000:8000"
     volumes:
+      - ./src:/app/src
       - ./data/bruto:/app/data/bruto
       - ./data/limpo:/app/data/limpo
       - ./data/pronto:/app/data/pronto

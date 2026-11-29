@@ -287,21 +287,24 @@ def simular_reajuste_tributario(dados: ReajusteRequest):
 
 @router.get("/api/v1/dashboard/indicadores")
 def obter_indicadores_dashboard():
-    dividas_Ativas = banco.dividas
-    total_divida = sum(d.get("valor_original", 0) + d.get("juros_multa", 0) for d in dividas_Ativas)
-    total_processos = len(banco.processos)
-    imoveis_registrados = len(banco.imoveis)
-    contribuintes_cadastrados = len(banco.contribuintes)
-
-    distribuicao_tributos: Dict[str, float] = {}
-    for d in dividas_Ativas:
-        trib = d.get("tipo_tributo", "IPTU")
-        distribuicao_tributos[trib] = round(
-            distribuicao_tributos.get(trib, 0.0) + d.get("valor_original", 0) + d.get("juros_multa", 0),
-            2,
-        )
-
     with banco.engine.connect() as conn:
+        row_divida = conn.execute(
+            text("SELECT COUNT(*), COALESCE(SUM(valor_atualizado), 0), COALESCE(SUM(valor_original), 0) FROM divida")
+        ).fetchone()
+        total_dividas_count = row_divida[0] if row_divida else 0
+        total_divida = float(row_divida[1] if row_divida else 0.0)
+
+        total_processos = conn.execute(text("SELECT COUNT(*) FROM processo")).scalar() or 0
+        imoveis_registrados = conn.execute(text("SELECT COUNT(*) FROM imovel")).scalar() or 0
+        contribuintes_cadastrados = conn.execute(text("SELECT COUNT(*) FROM contribuinte")).scalar() or 0
+
+        rows_trib = conn.execute(
+            text("SELECT tipo_tributo, COALESCE(SUM(valor_atualizado), 0) FROM divida GROUP BY tipo_tributo")
+        ).fetchall()
+        distribuicao_tributos: Dict[str, float] = {
+            r[0] or "IPTU": round(float(r[1] or 0.0), 2) for r in rows_trib
+        }
+
         qtd_receitas_pref = conn.execute(text("SELECT COUNT(*) FROM prefeitura_receitas")).scalar() or 0
         soma_receita_raiz = (
             conn.execute(
