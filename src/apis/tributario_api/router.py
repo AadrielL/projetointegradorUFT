@@ -343,5 +343,165 @@ def obter_indicadores_dashboard():
     }
 
 
+@router.get("/api/v1/dashboard/macrorregioes")
+def obter_metricas_macrorregioes():
+    """
+    Retorna as métricas consolidadas (médias, totais, renda e vulnerabilidade)
+    das Macrorregiões Fiscais de Palmas/TO com base nos 182.808 registros.
+    """
+    sql = """
+    SELECT 
+        CASE 
+            WHEN i.bairro LIKE '%Sul%' AND (i.bairro LIKE '104%' OR i.bairro LIKE '%Graciosa%' OR i.bairro LIKE '%Orla%') THEN 'PLANO_DIRETOR_SUL'
+            WHEN i.bairro LIKE '%Norte%' THEN 'PLANO_DIRETOR_NORTE'
+            WHEN i.bairro IN ('Taquaralto', 'Jardim Aureny I', 'Jardim Aureny III', 'Jardim Aureny IV', 'Bela Vista', 'Santa Bárbara') THEN 'REGIAO_SUL_TAQUARALTO'
+            WHEN i.bairro IN ('Setor Morada do Sol', 'Lago Sul', 'Setor Sul', 'Jardim Taquari', 'Luzimangues Divisa') THEN 'EXPANSAO_SUL'
+            WHEN i.bairro IN ('Setor Industrial') THEN 'DISTRITO_INDUSTRIAL'
+            WHEN i.bairro IN ('Taquaruçu Centro', 'Vale do Vai-Quem-Quer', 'Buritirana Centro', 'Assentamento São João') THEN 'DISTRITOS_RURAIS'
+            ELSE 'DEMAIS_SETORES'
+        END AS macrorregiao_codigo,
+        COUNT(DISTINCT i.id_imovel) AS total_imoveis,
+        ROUND(AVG(i.valor_venal), 2) AS media_valor_venal,
+        ROUND(SUM(i.valor_venal), 2) AS total_valor_venal,
+        COUNT(d.id_divida) AS total_titulos,
+        ROUND(AVG(d.valor_atualizado), 2) AS media_divida,
+        ROUND(SUM(d.valor_atualizado), 2) AS total_divida
+    FROM imovel i
+    LEFT JOIN divida d ON i.id_imovel = d.id_imovel
+    GROUP BY macrorregiao_codigo
+    ORDER BY total_divida DESC
+    """
+
+    METADADOS_REGIONAIS = {
+        "PLANO_DIRETOR_SUL": {
+            "nome": "Plano Diretor Sul & Orla",
+            "centro": [-10.218, -48.331],
+            "renda_media_ibge": 5400.00,
+            "vulnerabilidade": "MUITO_BAIXA",
+            "cor": "#7f1d1d",
+            "perfil_economico": "Classe Alta / Servidores e Empresários",
+            "diretriz_ia": "Câmara de Conciliação com entrada mínima de 20% e execução contenciosa de grandes devedores.",
+        },
+        "EXPANSAO_SUL": {
+            "nome": "Loteamentos & Expansão Sul",
+            "centro": [-10.285, -48.338],
+            "renda_media_ibge": 3100.00,
+            "vulnerabilidade": "MEDIA",
+            "cor": "#b91c1c",
+            "perfil_economico": "Classe Média / Empreendimentos Recentes",
+            "diretriz_ia": "Incentivo à regularização com desconto de 70% nos juros moratórios via PIX no Portal.",
+        },
+        "PLANO_DIRETOR_NORTE": {
+            "nome": "Plano Diretor Norte",
+            "centro": [-10.165, -48.332],
+            "renda_media_ibge": 4850.00,
+            "vulnerabilidade": "BAIXA",
+            "cor": "#991b1b",
+            "perfil_economico": "Comércio Local e Servidores Públicos",
+            "diretriz_ia": "Adesão ao REFIS Digital com 75% de isenção de multas e parcelamento em até 36x.",
+        },
+        "DISTRITOS_RURAIS": {
+            "nome": "Distritos Rurais & Ecoturismo",
+            "centro": [-10.301, -48.150],
+            "renda_media_ibge": 2200.00,
+            "vulnerabilidade": "MEDIA_ALTA",
+            "cor": "#dc2626",
+            "perfil_economico": "Agricultura Familiar e Turismo Rural",
+            "diretriz_ia": "Campanha educativa e parcelamento estendido respeitando a sazonalidade da colheita/turismo.",
+        },
+        "DISTRITO_INDUSTRIAL": {
+            "nome": "Distrito Industrial de Palmas",
+            "centro": [-10.260, -48.320],
+            "renda_media_ibge": 6200.00,
+            "vulnerabilidade": "BAIXA",
+            "cor": "#450a0a",
+            "perfil_economico": "Indústrias, Logística e Atacado",
+            "diretriz_ia": "Compensação de créditos tributários e transação tributária individual para empresas ativas.",
+        },
+        "REGIAO_SUL_TAQUARALTO": {
+            "nome": "Região Sul (Taquaralto & Aurenys)",
+            "centro": [-10.328, -48.305],
+            "renda_media_ibge": 1850.00,
+            "vulnerabilidade": "ALTA",
+            "cor": "#ef4444",
+            "perfil_economico": "Bairros Populares / Alta Densidade Demográfica",
+            "diretriz_ia": "Aplicação prioritária do IPTU Social (Lei 1.954) e isenção de até 95% de juros e multas.",
+        },
+        "DEMAIS_SETORES": {
+            "nome": "Demais Setores Urbanos",
+            "centro": [-10.200, -48.300],
+            "renda_media_ibge": 2800.00,
+            "vulnerabilidade": "MEDIA",
+            "cor": "#6b7280",
+            "perfil_economico": "Urbano Diverso",
+            "diretriz_ia": "Regularização assistida via Resolve Palmas.",
+        },
+    }
+
+    with banco.engine.connect() as conn:
+        rows = conn.execute(text(sql)).fetchall()
+
+    regioes = []
+    total_municipio_divida = 0.0
+    total_municipio_venal = 0.0
+    total_municipio_imoveis = 0
+
+    for r in rows:
+        cod = str(r[0])
+        qtd_imoveis = int(r[1])
+        med_venal = float(r[2] or 0.0)
+        tot_venal = float(r[3] or 0.0)
+        qtd_titulos = int(r[4])
+        med_divida = float(r[5] or 0.0)
+        tot_divida = float(r[6] or 0.0)
+
+        meta = METADADOS_REGIONAIS.get(cod, METADADOS_REGIONAIS["DEMAIS_SETORES"])
+        razao_pct = round((med_divida / med_venal * 100.0), 2) if med_venal > 0 else 0.0
+
+        total_municipio_divida += tot_divida
+        total_municipio_venal += tot_venal
+        total_municipio_imoveis += qtd_imoveis
+
+        regioes.append({
+            "codigo": cod,
+            "nome": meta["nome"],
+            "centro": meta["centro"],
+            "total_imoveis": qtd_imoveis,
+            "media_valor_venal": med_venal,
+            "total_valor_venal": tot_venal,
+            "total_titulos_divida": qtd_titulos,
+            "media_divida": med_divida,
+            "total_divida": tot_divida,
+            "razao_divida_venal_pct": razao_pct,
+            "renda_media_ibge": meta["renda_media_ibge"],
+            "vulnerabilidade": meta["vulnerabilidade"],
+            "cor": meta["cor"],
+            "perfil_economico": meta["perfil_economico"],
+            "diretriz_ia": meta["diretriz_ia"],
+        })
+
+    regioes.sort(key=lambda x: x["total_divida"], reverse=True)
+
+    for reg in regioes:
+        reg["participacao_divida_pct"] = round(
+            (reg["total_divida"] / total_municipio_divida * 100.0), 2
+        ) if total_municipio_divida > 0 else 0.0
+        reg["participacao_imoveis_pct"] = round(
+            (reg["total_imoveis"] / total_municipio_imoveis * 100.0), 2
+        ) if total_municipio_imoveis > 0 else 0.0
+
+    return {
+        "municipio": "Palmas",
+        "uf": "TO",
+        "total_macrorregioes": len(regioes),
+        "total_imoveis_municipio": total_municipio_imoveis,
+        "media_venal_municipio": round(total_municipio_venal / total_municipio_imoveis, 2) if total_municipio_imoveis > 0 else 0.0,
+        "total_venal_municipio": round(total_municipio_venal, 2),
+        "total_divida_municipio": round(total_municipio_divida, 2),
+        "media_divida_municipio": round(total_municipio_divida / total_municipio_imoveis, 2) if total_municipio_imoveis > 0 else 0.0,
+        "regioes": regioes,
+    }
+
+
 app = FastAPI(title="SITRIB - Microsserviço Tributário API", version="1.2.0")
 app.include_router(router)
