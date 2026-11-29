@@ -10,3 +10,4 @@ sqlalchemy
 psycopg2-binary
 scikit-learn
 joblib
+pypdf>=5.0.0

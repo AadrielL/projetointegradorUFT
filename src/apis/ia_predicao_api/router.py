@@ -177,6 +177,31 @@ def consultar_guia_navegacao_voz(
     return gemini.processar_guia_navegacao_voz(req.comando, req.aba_atual or "painel")
 
 
+class AnaliseDocumentoPdfRequest(BaseModel):
+    conteudo_base64: str = Field(..., description="Arquivo PDF codificado em Base64")
+    nome_arquivo: Optional[str] = Field("documento_fiscal.pdf", description="Nome original do arquivo")
+    texto_extraido: Optional[str] = Field(None, description="Texto extraído previamente no cliente se houver")
+
+
+@router.post("/api/v1/agentes/analisar-documento-pdf")
+def analisar_documento_fiscal_pdf(
+    req: AnaliseDocumentoPdfRequest,
+    usuario: Optional[Usuario] = Depends(obter_usuario_logado),
+):
+    """
+    Realiza leitura e auditoria fiscal completa de documentos em PDF (Carnês IPTU, CDA, DAMs)
+    extraindo dados cadastrais, identificando anomalias e emitindo Aval Técnico com a IA.
+    """
+    from src.services.gemini_service import ServicoGemini
+    gemini = ServicoGemini()
+    resultado = gemini.analisar_documento_fiscal_pdf(
+        conteudo_base64=req.conteudo_base64,
+        nome_arquivo=req.nome_arquivo or "documento_fiscal.pdf",
+        texto_extraido=req.texto_extraido,
+    )
+    return resultado
+
+
 @router.post("/api/v1/agentes/transcrever-audio")
 def transcrever_audio_voz(
     req: TranscricaoAudioRequest,
