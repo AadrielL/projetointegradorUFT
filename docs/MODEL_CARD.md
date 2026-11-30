@@ -1,4 +1,4 @@
-# 📋 MODEL CARD: SITRIB-Recupera v1.0
+# MODEL CARD: SITRIB-Recupera v1.0
 ### Modelo de Propensão ao Pagamento e Priorização Justa da Dívida Ativa
 **Universidade Federal do Tocantins (UFT) — Bacharelado Interdisciplinar em Inteligência Artificial (BIINAR)**  
 **Eixo II — Projeto Integrador: Inteligência Tributária (SEFIN Palmas) | Módulo 7: Governança e Ética**  
@@ -7,7 +7,7 @@
 
 ---
 
-## 1. 🔍 Detalhes do Modelo (Model Details)
+## 1.  Detalhes do Modelo (Model Details)
 
 | Atributo | Descrição Técnica |
 | :--- | :--- |
@@ -21,7 +21,7 @@
 
 ---
 
-## 2. 🎯 Uso Pretendido e Limitações (Intended Use & Out-of-Scope)
+## 2.  Uso Pretendido e Limitações (Intended Use & Out-of-Scope)
 
 ### 2.1. Usos Pretendidos (Intended Uses)
 * **Triagem Administrativa e Eficiência Fiscal:** Auxiliar a Diretoria de Arrecadação e os Auditores Fiscais da SEFIN Palmas a priorizar a carteira de débitos fiscais (IPTU, ISS, Taxa de Resíduos Sólidos), focando esforços de cobrança nos **grandes e médios devedores com capacidade financeira de pagamento**.
@@ -29,14 +29,14 @@
 * **Prevenção à Prescrição Tributária:** Identificar créditos tributários de alta relevância prestes a prescrever, alertando a equipe fiscal para emissão amigável de CDA (Certidão de Dívida Ativa).
 
 ### 2.2. Usos Proibidos e Não Autorizados (Out-of-Scope / Prohibited Uses)
-* 🚫 **Cobrança Coercitiva de Vulneráveis:** É terminantemente **proibida** a utilização deste modelo para ajuizamento automático, protesto em cartório ou penhora de bens de famílias cadastradas em programas sociais ou beneficiárias do **IPTU Social** (Lei Municipal nº 1.954/Palmas).
-* 🚫 **Decisões 100% Automatizadas sem Supervisão Humana:** O modelo atua unicamente como **sistema de apoio à decisão**. Nenhuma medida constritiva ou negativação de crédito pode ser emitida sem a chancela individual de um Auditor Fiscal humano (Art. 20 da LGPD).
-* 🚫 **Uso de Variáveis Sensíveis:** É vedado o uso de raça, etnia, gênero, religião, orientação sexual, deficiência ou dados biométricos como features de entrada.
-* 🚫 **Publicização Vexatória:** Proibida a publicação em portais abertos de listas individualizadas de cidadãos devedores com valores e CPFs, resguardando o **Sigilo Fiscal (Art. 198 do CTN)**.
+*  **Cobrança Coercitiva de Vulneráveis:** É terminantemente **proibida** a utilização deste modelo para ajuizamento automático, protesto em cartório ou penhora de bens de famílias cadastradas em programas sociais ou beneficiárias do **IPTU Social** (Lei Municipal nº 1.954/Palmas).
+*  **Decisões 100% Automatizadas sem Supervisão Humana:** O modelo atua unicamente como **sistema de apoio à decisão**. Nenhuma medida constritiva ou negativação de crédito pode ser emitida sem a chancela individual de um Auditor Fiscal humano (Art. 20 da LGPD).
+*  **Uso de Variáveis Sensíveis:** É vedado o uso de raça, etnia, gênero, religião, orientação sexual, deficiência ou dados biométricos como features de entrada.
+*  **Publicização Vexatória:** Proibida a publicação em portais abertos de listas individualizadas de cidadãos devedores com valores e CPFs, resguardando o **Sigilo Fiscal (Art. 198 do CTN)**.
 
 ---
 
-## 3. ⚖️ Fatores Relevantes e Fatores de Variação (Factors)
+## 3. ️ Fatores Relevantes e Fatores de Variação (Factors)
 
 O desempenho e as decisões do modelo variam de acordo com:
 1. **Macrorregião Socioeconômica de Palmas (7 Regiões Fiscais):**
@@ -47,7 +47,7 @@ O desempenho e as decisões do modelo variam de acordo com:
 
 ---
 
-## 4. 📊 Métricas de Avaliação e Desempenho por Subgrupo (Metrics & Subgroups)
+## 4.  Métricas de Avaliação e Desempenho por Subgrupo (Metrics & Subgroups)
 
 Para evitar que métricas globais escondam disparidades territoriais, o modelo foi auditado por subgrupos socioeconômicos de Palmas:
 
@@ -70,7 +70,7 @@ Para evitar que métricas globais escondam disparidades territoriais, o modelo f
 
 ---
 
-## 5. 🗃️ Dados de Treinamento e Sub-representações (Data & Sub-representations)
+## 5. ️ Dados de Treinamento e Sub-representações (Data & Sub-representations)
 
 ### 5.1. Origem dos Dados
 * **Receitas Orçamentárias Contábeis:** 182.808 registros públicos extraídos do Portal Novo da Prefeitura de Palmas (NUCLEOGOV) para os exercícios de 2023 e 2024, após saneamento rigoroso da **Armadilha 5.4 da Prefeitura** (filtragem de rubricas sintéticas e estorno de deduções intraorçamentárias para consolidar R$ 1,81 bilhão).
@@ -83,7 +83,7 @@ Para evitar que métricas globais escondam disparidades territoriais, o modelo f
 
 ---
 
-## 6. 🛡️ Análise de Viés e Mitigação Algorítmica (Bias & Ethical Mitigation)
+## 6. ️ Análise de Viés e Mitigação Algorítmica (Bias & Ethical Mitigation)
 
 ### 6.1. O Risco de Viés Histórico
 Em sistemas tributários clássicos, devedores de bairros periféricos tendem a acumular débitos de valores nominais baixos (R$ 300 a R$ 1.500) por períodos prolongados, devido à escassez de renda. Se um algoritmo priorizar apenas "tempo de atraso", ele tenderá a punir desproporcionalmente a população de baixa renda com execuções judiciais que consomem o mínimo existencial da família.
@@ -98,7 +98,7 @@ Em sistemas tributários clássicos, devedores de bairros periféricos tendem a 
 
 ---
 
-## 7. ⚖️ Explicabilidade e Direito à Revisão (Art. 20 LGPD)
+## 7. ️ Explicabilidade e Direito à Revisão (Art. 20 LGPD)
 
 Em atendimento ao **Artigo 20 da Lei Geral de Proteção de Dados (Lei 13.709/2018)**:
 * O sistema disponibiliza para cada contribuinte a discriminação exata das variáveis que compuseram seu score preditivo (Valor Venal do Imóvel, Razão Dívida/Patrimônio, Faixa de Renda Setorial e Histórico de Parcelamentos Cumpridos).
@@ -106,7 +106,7 @@ Em atendimento ao **Artigo 20 da Lei Geral de Proteção de Dados (Lei 13.709/20
 
 ---
 
-## 8. 📬 Contato e Governança Institucional
+## 8.  Contato e Governança Institucional
 
 * **Encarregado de Proteção de Dados (DPO) / SEFIN Palmas:** `dpo.fazenda@palmas.to.gov.br`
 * **Ouvidoria Geral do Município de Palmas:** `ouvidoria@palmas.to.gov.br` | Telefone: 0800-646-4011

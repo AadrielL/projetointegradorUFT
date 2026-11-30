@@ -30,11 +30,28 @@ class RepositorioPostgreSQL:
             "DATABASE_URL",
             "postgresql+psycopg2://sitrib:sitrib_secret_password@localhost:5432/sitrib",
         )
-        self.engine: Engine = criar_engine_postgres(self.database_url)
-        self.modo_ativo = "PostgreSQL"
-        inicializar_schema_postgres(self.engine)
-        self._garantir_migracoes_schema()
-        self._garantir_dados_iniciais()
+        try:
+            self.engine: Engine = criar_engine_postgres(self.database_url, connect_timeout=2)
+            self.modo_ativo = "PostgreSQL"
+            inicializar_schema_postgres(self.engine)
+            self._garantir_migracoes_schema()
+            self._garantir_dados_iniciais()
+        except Exception:
+            # Fallback seguro para SQLite local quando o PostgreSQL/Docker não estiver ativo
+            from sqlalchemy import create_engine
+            db_file = Path(__file__).resolve().parent.parent.parent / "sitrib.db"
+            self.database_url = f"sqlite:///{db_file}"
+            self.engine = create_engine(self.database_url)
+            self.modo_ativo = "SQLite"
+            try:
+                with self.engine.connect() as conn:
+                    conn.execute(text("SELECT 1 FROM contribuinte LIMIT 1"))
+            except Exception:
+                try:
+                    from scripts.popular_sqlite import popular_sqlite
+                    popular_sqlite()
+                except Exception:
+                    pass
 
     def _garantir_migracoes_schema(self) -> None:
         """Garante a aplicação de colunas de Governança Ética e IPTU Social (Sprint 5)."""

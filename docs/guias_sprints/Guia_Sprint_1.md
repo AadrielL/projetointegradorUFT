@@ -1,4 +1,4 @@
-# 📘 Guia de Apresentação — Sprint 1: Fundação do Sistema & Engenharia de Requisitos
+# Guia de Apresentação — Sprint 1: Fundação do Sistema & Engenharia de Requisitos
 
 **Sistema de Inteligência Tributária (SITRIB) — Projeto Integrador UFT**  
 **Período Oficial:** 05/09/2026 a 12/09/2026  
@@ -7,7 +7,7 @@
 
 ---
 
-## 1. 🎯 Objetivos Centrais da Sprint 1
+## 1.  Objetivos Centrais da Sprint 1
 
 A Sprint 1 teve como meta primordial a **concepção metodológica, levantamento de requisitos de software e estabelecimento da fundação arquitetural** do SITRIB para a Secretaria de Finanças de Palmas (SEFIN):
 
@@ -25,7 +25,7 @@ A Sprint 1 teve como meta primordial a **concepção metodológica, levantamento
 
 ---
 
-## 2. 👥 Papéis Ágeis e Divisão de Responsabilidades
+## 2.  Papéis Ágeis e Divisão de Responsabilidades
 
 | Integrante | Papel Scrum | Responsabilidades na Sprint 1 |
 | :--- | :--- | :--- |
@@ -36,7 +36,7 @@ A Sprint 1 teve como meta primordial a **concepção metodológica, levantamento
 
 ---
 
-## 3. 📜 Relação de Commits e Autoria da Sprint 1
+## 3.  Relação de Commits e Autoria da Sprint 1
 
 Abaixo estão os commits fundacionais registrados no histórico oficial do Git:
 
@@ -56,7 +56,7 @@ Abaixo estão os commits fundacionais registrados no histórico oficial do Git:
 
 ---
 
-## 4. 📂 Parecer da Arquitetura de Pastas (O que existia no Sprint 1)
+## 4.  Parecer da Arquitetura de Pastas (O que existia no Sprint 1)
 
 Nesta primeira etapa, o projeto não possuía banco de dados nem interface web. A estrutura refletia um **esqueleto de domínio em camadas preliminar**:
 
@@ -97,7 +97,7 @@ projetointegradorUFT/  (Sprint 1 — Setembro/2026)
 
 ---
 
-## 5. 💡 Discussões Levantadas e Decisões de Design
+## 5.  Discussões Levantadas e Decisões de Design
 
 Durante as reuniões de alinhamento da Sprint 1, quatro discussões críticas foram registradas:
 
@@ -113,7 +113,7 @@ Durante as reuniões de alinhamento da Sprint 1, quatro discussões críticas fo
 
 ---
 
-## 6. 📊 A Realidade dos Dados no Sprint 1: Havia dados reais?
+## 6.  A Realidade dos Dados no Sprint 1: Havia dados reais?
 
 * **Situação Factual:** **Zero dados reais e zero banco de dados.**
 * **Diagnóstico:** Nesta fase inicial, não havia conexão com banco de dados (nem SQLite, nem PostgreSQL) e nenhuma consulta às APIs da Prefeitura de Palmas havia sido realizada.
@@ -121,9 +121,9 @@ Durante as reuniões de alinhamento da Sprint 1, quatro discussões críticas fo
 
 ---
 
-## 7. ⏭️ Transição e Ponte para o Sprint 2
+## 7. ️ Transição e Ponte para o Sprint 2
 
 * **Gargalo Identificado:** Como processar com alta performance consultas fiscais de centenas de milhares de contribuintes quando a persistência for introduzida?
 * **Ponte para o Sprint 2:** A equipe definiu que o próximo passo exigiria **estruturas de dados em memória de alta performance** (Tabelas Hash para busca $O(1)$, Max-Heaps para filas de cobrança $O(\log n)$ e Grafos de relacionamento), além da primeira camada de **persistência relacional com SQLite**.
 
-> 👉 **Continuação:** Veja a evolução detalhada no documento [`Guia_Sprint_2.md`](file:///C:/Users/morai/projetointegradorUFT/docs/guias_sprints/Guia_Sprint_2.md).
+>  **Continuação:** Veja a evolução detalhada no documento [`Guia_Sprint_2.md`](file:///C:/Users/morai/projetointegradorUFT/docs/guias_sprints/Guia_Sprint_2.md).

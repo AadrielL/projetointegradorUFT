@@ -225,12 +225,16 @@ def conversar_com_assistente_fiscal(
     usuario: Optional[Usuario] = Depends(obter_usuario_logado),
 ):
     """
-    Chatbot do Agente de IA fundamentado nos dados limpos, métricas do modelo e cruzamento
-    do valor venal com as 7 macrorregiões fiscais de Palmas.
+    Chatbot do Orquestrador Central ReAct coordenando os 4 microsserviços do SITRIB.
+    Retorna parecer fundamentado, indicadores municipais, cards analíticos e ciclo ReAct em 6 etapas.
     """
-    return agente_capacidade.tool_responder_chat_assistente_fiscal(
+    perfil_op = usuario.perfil if usuario else "administrador"
+    cpf_op = usuario.cpf if usuario else None
+    return orquestrador_agentes.executar_chat_react(
         mensagem=req.mensagem,
         historico=req.historico,
+        perfil_operador=perfil_op,
+        cpf_operador=cpf_op,
     )
 
 

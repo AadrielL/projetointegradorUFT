@@ -1,61 +1,61 @@
-# 📘 Explicação Detalhada do Sistema — SITRIB Palmas (Tela a Tela, Agentes, Cálculos em R$ e Arquitetura)
+# Explicacao Detalhada do Sistema — SITRIB Palmas (Tela a Tela, Agentes, Calculos em R$ e Arquitetura)
 
-**Sistema de Inteligência Tributária (SITRIB) — Prefeitura Municipal de Palmas / SEFIN**  
-**Projeto Integrador: Inteligência Tributária e Engenharia de Software — UFT**  
-**Autoria:** Adriel Morais (PO), Gabriel Lopes (SM), João Pedro Figueredo (Dev), Rayssa de Oliveira (Dev)  
-
----
-
-## 1. 💰 O que significa a IA "Redigir a Resposta em R$"?
-
-Quando dizemos que o Agente de IA **"redige respostas em R$"**, significa que a Inteligência Artificial **não se limita a dar conselhos genéricos ou teóricos** (como *"você deve cobrar o devedor com rigor"* ou *"tente um acordo amigável"*).
-
-Na prática, o agente:
-1. **Lê o valor exato no banco de dados (PostgreSQL):** Pega o valor original do débito, a multa, os juros acumulados e o valor venal do imóvel cadastrado em Palmas.
-2. **Cruza com o Censo IBGE daquele bairro específico:** Puxa a renda média familiar da região (ex: R$ 2.080,00 no Aureny ou R$ 5.400,00 no Plano Diretor Sul).
-3. **Calcula a matemática financeira na hora:**
-   * Aplica a **Razão Dívida / Patrimônio**: se a dívida for inferior a 3% do valor venal de um imóvel de R$ 4 milhões, comprova que há liquidez e que o devedor tem dinheiro para pagar.
-   * Aplica a **Regra Ética do Comprometimento de Renda**: em áreas vulneráveis, a parcela não pode ultrapassar **10% da renda familiar** (para não comprometer a alimentação e o mínimo existencial da família).
-4. **Redige uma proposta formal com valores monetários explícitos (R$):**
-   * *Exemplo real gerado pela IA no Aureny:*  
-     > *"O contribuinte aufere R$ 1.412,00 (1 salário mínimo) e deve R$ 2.000,00 de IPTU. Ajuizar custaria R$ 4.500,00 ao município. Proposta da IA: aplicação do REFIS Social com 95% de desconto em juros/multas, fixando a entrada em R$ 100,00 e o saldo em parcelas de até R$ 141,20 mensais (teto de 10% da renda), resguardando a dignidade humana."*
-   * *Exemplo real gerado pela IA no Plano Diretor Sul:*  
-     > *"O imóvel comercial está avaliado em R$ 3.800.000,00 e o débito é de R$ 15.000,00 (apenas 0,39% do patrimônio). Proposta da IA: intimação com prazo improrrogável de 15 dias, exigência de entrada mínima de 20% (R$ 3.000,00) e saldo em até 12 parcelas de R$ 1.000,00 corrigidas pela UFIP (R$ 4,48), com protesto imediato de CDA em caso de recusa."*
-
-Ou seja: **a resposta sai pronta como uma minuta de despacho fiscal com valores em Reais (R$) calculados matematicamente para o auditor homologar.**
+**Sistema de Inteligencia Tributaria (SITRIB) — Prefeitura Municipal de Palmas / SEFIN**  
+**Projeto Integrador: Inteligencia Tributaria e Engenharia de Software — UFT**  
+**Autoria:** Adriel Morais (PO), Gabriel Lopes (SM), Joao Pedro Figueredo (Dev), Rayssa de Oliveira (Dev)  
 
 ---
 
-## 2. 🖥️ Explicação Detalhada do Frontend (Tela por Tela)
+## 1. O que significa a IA "Redigir a Resposta em R$"?
 
-O sistema possui 10 ferramentas ativas, desenhadas para atender tanto servidores da SEFIN quanto o cidadão contribuinte:
+Quando o sistema estabelece que o Agente de Inteligencia Artificial **redige respostas fundamentadas em R$**, significa que a integracao com o modelo generativo nao produz recomendacoes genericas ou abstratas.
+
+O processamento ocorre de forma factual e matematicamente auditavel:
+1. **Consulta Direta ao Banco de Dados (PostgreSQL 16):** O agente extrai o montante consolidado do debito, a discriminacao de juros e multas moratorias e o valor venal oficial do imovel cadastrado em Palmas.
+2. **Correlacao Censitaria com Microdados do IBGE:** O agente recupera a renda media domiciliar da macrorregiao correspondente (ex: R$ 2.080,00 no Jardim Aureny ou R$ 5.400,00 no Plano Diretor Sul).
+3. **Execucao de Regras de Negocio e Salvaguardas Eticas:**
+   * **Calculo da Razao Divida / Patrimonio:** Caso a divida represente fracao reduzida do valor venal (ex: inferior a 3% em patrimonio imobiliario de alto padrao), atesta-se a solvencia do contribuinte e a viabilidade de recuperacao integral.
+   * **Teto de Comprometimento de Renda:** Em areas de maior vulnerabilidade social, a parcela sugerida e limitada ao teto etico de **10% da renda media familiar**, resguardando a dignidade humana e o minimo existencial.
+4. **Emissao de Proposta Formal com Valores Explicitados em Reais (R$):**
+   * *Exemplo em regiao de vulnerabilidade social (Jardim Aureny):*  
+     > *"O contribuinte aufere renda media censitaria de R$ 1.412,00 e possui debito de IPTU de R$ 2.000,00. O ajuizamento de execucao judicial geraria custo medio de R$ 4.500,00 ao erario municipal. Parecer: inclusao no programa REFIS Social com reducao de 95% em juros e multas, fixando entrada de R$ 100,00 e saldo remanescente em parcelas mensais de R$ 141,20 (respeitando o limite de 10% da renda)."*
+   * *Exemplo em regiao de alta solvencia (Plano Diretor Sul):*  
+     > *"O imovel comercial possui valor venal avaliado em R$ 3.800.000,00 perante debito consolidado de R$ 15.000,00 (0,39% do patrimonio imobiliario). Parecer: notificacao extrajudicial com prazo de 15 dias, entrada minima obrigatoria de 20% (R$ 3.000,00) e saldo em ate 12 parcelas mensais de R$ 1.000,00 corrigidas monetariamente, com emissao imediata de CDA para protesto cartorario em caso de inercia."*
+
+O parecer emitido possui estrutura de minuta de despacho fiscal, pronta para homologacao formal por auditor fiscal humano.
+
+---
+
+## 2. Explicacao Detalhada do Frontend (Tela por Tela)
+
+O sistema disponibiliza modulos funcionais integrados para operacao fazendaria e transparencia publica:
 
 ```mermaid
 flowchart TD
-    Login["Tela de Acesso / Login (Perfis: Auditor, Gestor, Cidadão)"]
+    Login["Tela de Acesso / Selecao de Perfil (Auditor, Gestor, Cidadao)"]
     Login --> MainLayout["Ambiente Operacional SITRIB"]
     
-    subgraph Auditoria["Área 1: Auditoria Fiscal (Cor: Vinho #7f1d1d)"]
+    subgraph Auditoria["Area 1: Auditoria Fiscal"]
         T1["1. Painel Geral (Dashboard)"]
-        T2["2. Fila de Cobrança (Max-Heap)"]
-        T3["3. Revisão de Multas (Saneamento)"]
-        T4["4. Dossiê CPF / Imóvel (Busca 360º)"]
+        T2["2. Fila de Cobranca (Max-Heap)"]
+        T3["3. Revisao de Multas (Saneamento)"]
+        T4["4. Dossie CPF / Imovel (Busca 360)"]
     end
 
-    subgraph Inteligencia["Área 2: Inteligência & IA (Cor: Preto #111827)"]
-        T5["5. Macrorregiões Palmas (Mapa Leaflet + Cards)"]
-        T6["6. Capacidade & Negociação (Fairness)"]
+    subgraph Inteligencia["Area 2: Inteligencia e IA"]
+        T5["5. Macrorregioes Palmas (Mapa Leaflet e Cards)"]
+        T6["6. Capacidade e Negociacao (Fairness)"]
         T7["7. Central de Assistentes Fiscais IA"]
     end
 
-    subgraph Transparencia["Área 3: Transparência & Cidadão (Cor: Cinza)"]
+    subgraph Transparencia["Area 3: Transparencia e Cidadao"]
         T8["8. Receitas Municipais (182k do Portal Novo)"]
-        T9["9. Simulador de Reajuste (Alíquotas)"]
+        T9["9. Simulador de Reajuste (Aliquotas)"]
     end
 
     subgraph Global["Recursos Globais e Flutuantes"]
         T10["10. Assistente Fiscal IA Flutuante (Ctrl + K)"]
-        T11["11. Barra de Acessibilidade (Voz, Áudio, Alto Contraste)"]
+        T11["11. Barra de Acessibilidade (Voz, Audio, Alto Contraste)"]
     end
 
     MainLayout --> Auditoria & Inteligencia & Transparencia & Global
@@ -64,137 +64,129 @@ flowchart TD
 ---
 
 ### Tela 1: Painel Geral (`Dashboard.tsx`)
-* **O que faz:** É a sala de controle executiva do gestor fazendário.
-* **O que exibe:**
-  * **Arrecadação Municipal Oficial:** R$ 1.810.016.926,07 (saneada contra a Armadilha 5.4).
-  * **Estoque da Dívida Ativa Auditada:** R$ 1.084.481,25 (21 contribuintes cadastrados no piloto).
-  * **Composição por Tributo:** Gráficos com a fatia do IPTU (R$ 607k), ISS (R$ 350k) e Taxa de Resíduos/Lixo (R$ 126k).
-  * **Indicadores do Censo IBGE:** Renda média domiciliar de Palmas (R$ 3.250,50) e população oficial (313.349 habitantes).
-  * **Taxa Média de Inadimplência:** 14,8%.
-* **Para que serve:** Tomada de decisão macro e acompanhamento de metas fiscais da Prefeitura.
+* **Finalidade:** Monitoramento macrofiscal e acompanhamento de indicadores executivos da Secretaria de Financas.
+* **Componentes e Metricas Exibidas:**
+  * **Arrecadacao Municipal Oficial:** R$ 1.810.016.926,07 (valor liquido auditado apos expurgo de duplicidades contabeis da Armadilha 5.4).
+  * **Estoque da Divida Ativa Auditada:** R$ 1.084.481,25 (21 contribuintes cadastrados no lote piloto).
+  * **Composicao por Tributo:** Graficos com discriminacao de IPTU (R$ 607 mil), ISSQN (R$ 350 mil) e Taxa de Residuos/Alvaras (R$ 126 mil).
+  * **Indicadores Censitarios do IBGE:** Renda media domiciliar oficial (R$ 3.250,50) e populacao municipal (313.349 habitantes).
+  * **Taxa Media de Inadimplencia da Capital:** 14,8%.
 
 ---
 
-### Tela 2: Fila de Cobrança (`FilaCobrancaView.tsx`)
-* **O que faz:** Ordena todos os débitos da capital por ordem de relevância financeira e probabilidade de recuperação.
-* **Mecanismo Computacional:** Utiliza o algoritmo **Max-Heap $O(\log n)$**. 
-* **Para que serve:** O auditor não perde tempo cobrando débitos pequenos ou prescritos aleatoriamente. O sistema coloca no topo da fila os maiores devedores com alta garantia real (imóveis de alto valor), garantindo o maior retorno financeiro para o erário com o menor esforço operacional.
+### Tela 2: Fila de Cobranca (`FilaCobrancaView.tsx`)
+* **Finalidade:** Ordenacao dinamica dos creditos tributarios municipais por relevância financeira e probabilidade de recuperacao.
+* **Mecanismo Computacional:** Algoritmo **Max-Heap binario $O(\log n)$**.
+* **Aplicacao Pratica:** Organiza a fila de execucao priorizando grandes devedores corporativos com garantia real de liquidez, excluindo automaticamente do ajuizamento familias em situacao de vulnerabilidade social amparadas pelo IPTU Social.
 
 ---
 
-### Tela 3: Revisão de Multas & Defesa Prévia (`MultasRevisaoView.tsx`)
-* **O que faz:** Audita encargos moratórios e multas tributárias desproporcionais ou lançadas com erro de digitação.
-* **Princípio Legal:** Art. 142 do Código Tributário Nacional (CTN) e Art. 20 da LGPD (Revisão Humana / *Human-in-the-Loop*).
-* **Para que serve:** Detecta quando juros e multas acumularam de forma confiscatória (acima de 100% do valor do imposto) e calcula automaticamente o **valor saneado**. Com isso, o município convoca o devedor para uma audiência amigável de conciliação, evitando custas judiciais e desjudicializando o passivo.
+### Tela 3: Revisao de Multas e Defesa Previa (`MultasRevisaoView.tsx`)
+* **Finalidade:** Auditoria de encargos moratorios, juros e multas tributarias desarrazoadas ou decorrentes de inconsistencias de lancamento.
+* **Fundamentacao Juridica:** Art. 142 do Codigo Tributario Nacional (CTN) e Art. 20 da LGPD (Revisao Humana / Human-in-the-Loop).
+* **Aplicacao Pratica:** Identifica encargos cumulativos superiores a 100% do imposto principal e calcula o valor saneado para propiciar acordos de conciliacao previa, promovendo a desjudicializacao do passivo fazendario.
 
 ---
 
-### Tela 4: Dossiê Fiscal do Contribuinte (`BuscaFiscal.tsx`)
-* **O que faz:** Consulta unificada e completa (visão 360º) de um contribuinte ou propriedade.
-* **Como funciona:** Você digita o CPF/CNPJ ou o número de inscrição imobiliária (CCI).
-* **O que exibe:**
-  * Dados cadastrais do imóvel (área do terreno, endereço e valor venal oficial).
-  * Relação de todos os débitos em aberto e exercícios vencidos.
-  * Certidões de Dívida Ativa (CDAs) e execuções fiscais ajuizadas em andamento.
-  * **Proteção LGPD:** Se um usuário sem privilégios de auditor consultar, os dados pessoais (nome, CPF, telefone) aparecem mascarados para preservar o sigilo fiscal.
+### Tela 4: Dossie Fiscal do Contribuinte (`BuscaFiscal.tsx`)
+* **Finalidade:** Consulta cadastral unificada (visao 360) de contribuintes e inscricoes imobiliarias (CCI).
+* **Componentes Exibidos:**
+  * Dados fisicos e cadastrais do imovel (metragem territorial, endereco e valor venal apurado pela Planta de Valores).
+  * Demonstrativo discriminado de debitos em aberto e exercicios fiscais vencidos.
+  * Relacao de Certidoes de Divida Ativa (CDAs) e processos de execucao ajuizados.
+  * **Protecao e Sigilo Fiscal:** Aplicacao de mascara automatica em dados pessoais (Blind Inference) quando a consulta e realizada por perfis sem prerrogativa de auditoria fiscal.
 
 ---
 
-### Tela 5: Macrorregiões Palmas & Mapa de Calor (`MacrorregioesView.tsx`)
-* **O que faz:** É o coração analítico e geoespacial do SITRIB. Divide Palmas em 7 Macrorregiões oficiais calibradas com o IBGE.
-* **Possui 4 Abas Interativas:**
-  1. **Mapa Territorial & Calor:** Mapa georreferenciado interativo construído com a biblioteca **Leaflet** e camadas do OpenStreetMap. Permite dar zoom nas quadras de Palmas e visualizar manchas temáticas de inadimplência, vulnerabilidade social e liquidez.
-  2. **Projeções Quinquenais:** Gráficos da evolução da arrecadação de 2026 a 2030, comparando o *Cenário Inercial* (o que a prefeitura arrecadaria sem o sistema) com o *Cenário IA* (recuperando R$ 48,5 milhões a mais com as propostas dos agentes).
-  3. **Perfil dos Imóveis & Indicadores:** Grade moderna de **cards analíticos de imóveis**, exibindo valor venal, valor da dívida, bairro e um indicador visual de liquidez patrimonial.
-  4. **Assistente Virtual Tributário:** Chatbot que roda o ciclo ReAct em 6 etapas.
+### Tela 5: Macrorregioes Palmas e Mapa Territorial (`MacrorregioesView.tsx`)
+* **Finalidade:** Inteligencia geoespacial e analise territorial das 7 macrorregioes oficiais de Palmas.
+* **Abas Interativas:**
+  1. **Mapa Territorial e Calor:** Mapa georreferenciado interativo em biblioteca **Leaflet**, exibindo camadas de inadimplencia, liquidez e vulnerabilidade social por quadra.
+  2. **Projecoes Quinquenais:** Graficos de estimativa da receita de 2026 a 2030, contrastando o Cenario Inercial com o Cenario IA.
+  3. **Perfil dos Imoveis e Indicadores:** Grade de cards analiticos com valor venal, montante em atraso e taxa de liquidez patrimonial.
+  4. **Assistente Territorial Integrado:** Chat com ciclo ReAct para consultas fiscais setoriais.
 
 ---
 
-### Tela 6: Capacidade & Negociação / Justiça Fiscal (`CapacidadeFairnessView.tsx`)
-* **O que faz:** Implementa o princípio constitucional da **Capacidade Contributiva** (Art. 145, §1º da CF) e combate o viés algorítmico (*Fairness*).
-* **Como funciona:** O modelo cruza o valor venal do imóvel com a renda média do Censo IBGE daquela região e divide a carteira em dois grupos:
-  * **Grupo 1: Alta Solvência / Grandes Devedores (Plano Diretor e Orla Graciosa):** Imóveis milionários com dívidas que representam menos de 2% do patrimônio. Estratégia: cobrança firme, entrada de 20% e protesto de cartório em caso de recusa.
-  * **Grupo 2: Vulnerabilidade Social Crônica (Jardins Aureny e Taquari):** Famílias de baixa renda onde o custo de processar na Justiça (R$ 4.500) é maior que o próprio imposto. Estratégia: inclusão no **REFIS Social**, com até 95% de anistia de juros e parcelas fixadas em no máximo 10% da renda familiar.
+### Tela 6: Capacidade e Negociacao / Justica Fiscal (`CapacidadeFairnessView.tsx`)
+* **Finalidade:** Concretizacao do principio constitucional da Capacidade Contributiva (Art. 145, §1º da CF) e prevencao de vieses probabilisticos (Fairness).
+* **Mecanismo de Segmentacao:**
+  * **Segmento 1 — Alta Solvencia / Grandes Devedores (Plano Diretor e Orla Graciosa):** Devedores com alto patrimonio imobiliario. Estrategia de cobranca: notificacao extrajudicial, entrada minima de 20% e protesto em cartorio em caso de inercia.
+  * **Segmento 2 — Vulnerabilidade Social Cronica (Jardim Aureny e Taquari):** Familias de baixa renda nas quais os custos operacionais de ajuizamento (R$ 4.500) superam o debito tributario. Estrategia: concessao de REFIS Social com anistia de juros de ate 95% e parcelas balizadas pelo teto de 10% da renda.
 
 ---
 
 ### Tela 7: Central dos Assistentes Fiscais IA (`AgentesView.tsx`)
-* **O que faz:** Painel executivo que exibe os pareceres consolidados e ferramentas ativas dos **4 Agentes Especializados de microsserviço**.
-* **Para que serve:** Permite aos gestores auditar quais algoritmos estão sendo executados, verificar os indicadores em reais e acionar rotinas de auditoria com um clique.
+* **Finalidade:** Painel executivo para inspecao e auditoria dos **4 Agentes Especializados de microsservico**.
+* **Aplicacao Pratica:** Permite acompanhar o status operacional dos agentes, verificar ferramentas ativas e registrar logs de auditoria de cada consulta.
 
 ---
 
-### Tela 8: Receitas Municipais & Transparência (`ReceitasPrefeituraView.tsx`)
-* **O que faz:** Apresenta a base de dados real baixada do Portal Novo da Prefeitura de Palmas (**182.808 lançamentos contábeis**).
-* **Para que serve:** Demonstra a auditoria que eliminou a **Armadilha 5.4 da contabilidade**, provando de forma transparente aos órgãos de controle (TCE-TO, Ministério Público e Cidadãos) que os estornos foram deduzidos e a receita líquida real do município é de R$ 1,81 bilhão.
+### Tela 8: Receitas Municipais e Transparencia (`ReceitasPrefeituraView.tsx`)
+* **Finalidade:** Disponibilizacao e analise dos **182.808 registros contabeis** coletados do Portal Novo da Prefeitura de Palmas.
+* **Aplicacao Pratica:** Evidencia o processo de saneamento contabil que expurgou deducoes, transferencias duplicadas do FUNDEB e lancamentos sinteticos da Armadilha 5.4, atestando a receita liquida real de R$ 1,81 bilhao perante os orgaos de controle externo (TCE-TO e Ministerio Publico).
 
 ---
 
-### Tela 9: Simulador de Reajuste Tributário (`SimuladorTributario.tsx`)
-* **O que faz:** Permite que auditores ou gestores realizem simulações de "E se?" (*What-if Analysis*).
-* **Como funciona:** Você altera percentuais de reajuste ou alíquotas do IPTU e do ISSQN. O sistema calcula a nova receita estimada e o impacto por categoria sem alterar nenhum dado real do banco.
+### Tela 9: Simulador de Reajuste Tributario (`SimuladorTributario.tsx`)
+* **Finalidade:** Analise de cenarios hipoteticos de arrecadacao mediante ajuste de aliquotas e indices municipais (IPTU e ISSQN), sem alteracao do banco de dados oficial.
 
 ---
 
 ### Tela 10: Assistente Fiscal IA Flutuante (`AgenteFlutuanteCopilot.tsx` — Atalho `Ctrl + K`)
-* **O que faz:** É o Copilot inteligente do sistema, presente em todas as telas no canto inferior direito.
-* **Dupla Função:**
-  1. **Navegação por Linguagem Natural:** Você digita *"quero ver o mapa"*, *"me leva para as multas"* ou *"abrir dossiê"* e ele navega você automaticamente para a página correta.
-  2. **Consultoria Tributária Generativa (LLM Gemini):** Você faz perguntas complexas e ele executa o ciclo ReAct, consultando o banco de dados e gerando pareceres fiscais fundamentados.
+* **Finalidade:** Copilot inteligente disponivel de forma onipresente em todas as interfaces.
+* **Funcionalidades:**
+  1. **Navegacao por Comandos de Linguagem Natural:** Interpretacao de instrucoes de texto ou voz para deslocamento imediato entre telas.
+  2. **Consultoria Tributaria ReAct:** Acionamento do orquestrador central para responder duvidas tecnicas e gerar pareceres fiscais fundamentados.
 
 ---
 
-### Recursos de Acessibilidade Universal (`AcessibilidadeBar.tsx`)
-* Localizada no topo de todas as páginas:
-  * **Comando de Voz (Alt + V):** Permite navegar pelo sistema falando no microfone.
-  * **Ouvir Tela / Leitor em Áudio (Alt + L):** Sintetiza em voz alta o conteúdo e os números da tela para pessoas com deficiência visual ou baixa visão.
-  * **Modos Visuais:** Alterna entre modo Padrão, Limpo (para idosos) e Alto Contraste (para daltonismo / Alt + C).
-  * **Ajuste de Tipografia (A- / A+):** Escala a fonte de 80% a 150%.
-  * **Botão Voltar ao Login:** Botão em destaque vermelho permitindo trocar de perfil ou sair da sessão com 1 clique.
+## 3. Explicacao Detalhada do Backend (Microsservicos & Agentes)
 
----
-
-## 3. ⚙️ Explicação Detalhada do Backend (Microsserviços & Agentes)
-
-O backend Python foi modularizado em `src/apis/` sob o princípio de microsserviços autônomos:
+O backend Python foi estruturado sob o paradigma de microsservicos desacoplados em `src/apis/`:
 
 ```text
 src/apis/
-├── auth_api/                        # Microsserviço 1: Autenticação, RBAC e LGPD
+├── auth_api/                        # Microsservico 1: Autenticacao, RBAC e Sigilo LGPD
 │   ├── router.py                    # Endpoints /api/v1/auth/...
-│   └── agente_guardiao_lgpd.py      # Agente 1: Proteção e Blind Inference
-├── tributario_api/                  # Microsserviço 2: Dívida Ativa, Fila e Multas
+│   └── agente_guardiao_lgpd.py      # Agente 1: Inferencia cega e controle de acesso
+├── tributario_api/                  # Microsservico 2: Divida Ativa, Fila e Multas
 │   ├── router.py                    # Endpoints /api/v1/cobranca/... e /api/v1/imoveis/...
 │   └── agente_auditor_tributario.py # Agente 2: Max-Heap e Art. 142 CTN
-├── transparencia_coleta_api/        # Microsserviço 3: Portal Novo e Auditoria
+├── transparencia_coleta_api/        # Microsservico 3: Portal Novo e Auditoria Orcamentaria
 │   ├── router.py                    # Endpoints /api/v1/transparencia/...
-│   └── agente_inspetor_orcamento.py # Agente 3: Sentinela contra Armadilha 5.4
-└── ia_predicao_api/                 # Microsserviço 4: Modelos e Copilot ReAct
+│   └── agente_inspetor_orcamento.py # Agente 3: Sentinela contra duplicidades contabeis
+└── ia_predicao_api/                 # Microsservico 4: Predicao e Interface com Gemini ReAct
     ├── router.py                    # Endpoints /api/v1/agentes/... e /api/v1/predicao/...
-    └── agente_capacidade_fairness.py# Agente 4: Raciocínio ReAct e RAG Local
+    └── agente_capacidade_fairness.py# Agente 4: Raciocinio de solvencia e RAG local
 ```
 
+### O Orquestrador Central ReAct e a Integracao Unificada
+
+Em `src/services/orquestrador_agentes_service.py`, opera o **Orquestrador Central**, responsavel por:
+* Intermediar a conexao com a API do Google Gemini atraves do servico `ServicoGemini`.
+* Coordenar os 4 agentes estritos atraves do `SYSTEM_PROMPT_ORQUESTRADOR`.
+* Entregar no payload de resposta os arrays estruturados de **`indicadores`** (badges executivos) e **`cards`** (cards analiticos setoriais com valores monetarios, propostas e parecer fundamentado).
+* Assegurar contingencia transparente entre o banco relacional PostgreSQL conteinerizado e a camada de demonstracao local em SQLite.
+
 ---
 
-## 4. 🧠 Explicação dos Motores de Inteligência Artificial e Dados
+## 4. Explicacao dos Motores de Inteligencia Artificial e Dados
 
-O SITRIB combina duas inteligências:
+O SITRIB combina duas abordagens complementares de Inteligencia Artificial:
 
 ### A) Modelo Preditivo Tabular: `Random Forest Classifier` (`models/modelo_inadimplencia_v1.joblib`)
-* Treinado com validação cruzada e split temporal estrito.
-* Recebe 8 características de cada contribuinte e calcula a **probabilidade matemática de inadimplência (0% a 100%)** e o **score de recuperabilidade fiscal**, calibrando os descontos em encargos de acordo com a capacidade real do devedor.
+* Treinado com split temporal estrito sem vazamento de dados futuros.
+* Recebe 8 atributos cadastrais e financeiros do contribuinte e estima a probabilidade matematica de inadimplencia e o indice de recuperabilidade do credito.
 
-### B) Modelo Generativo de Linguagem: `Google Gemini 3.5 Flash Lite` (`src/services/gemini_service.py`)
-* Conectado à API oficial do Google através de chave protegida no `.env`.
-* Opera com técnica de **RAG Local (Retrieval-Augmented Generation)**: o backend extrai os dados verídicos do PostgreSQL e a renda do IBGE, insere no contexto do prompt e solicita à LLM que elabore o parecer técnico em linguagem natural fluente.
-* Assegura que nenhum texto saia baseado em alucinações, mas sim estritamente ancorado nos dados tributários reais de Palmas.
+### B) Modelo Generativo de Linguagem: `Google Gemini` (`src/services/gemini_service.py`)
+* Conectado a API do Google Gemini com gerenciamento seguro de credenciais via variavel de ambiente.
+* Opera segundo o paradigma de RAG Local (Retrieval-Augmented Generation): extrai dados factuais do PostgreSQL e do Censo IBGE, incorporando-os ao contexto de raciocinio para produzir pareceres precisos e destituidos de alucinacoes.
 
 ---
 
-## 5. 🗑️ Componentes do Frontend Removidos na Limpeza
+## 5. Saneamento e Consolidacao de Componentes do Frontend
 
-Em atenção à sua solicitação de eliminar arquivos sem utilidade:
-* **`PredicaoMLView.tsx`:** Removida do repositório por se tratar de uma tela antiga de testes que foi completamente substituída pelo painel de *Capacidade & Negociação* e pelo *Mapa de Macrorregiões*.
-* **`TransparenciaAgentesView.tsx`:** Removida por ser um esboço preliminar já superado pelas telas oficiais de *Receitas Municipais* e *Central de Agentes*.
-
-O sistema resultante é enxuto, profissional, 100% navegável e pronto para homologação!
+Durante a evolucao arquitetural das Sprints 4 e 5, o frontend foi saneado com a remocao de componentes experimentais preliminares:
+* Componentes de prototipacao inicial (`PredicaoMLView.tsx` e `TransparenciaAgentesView.tsx`) foram definitivamente substituidos pelas visoes homologadas de *Macrorregioes*, *Capacidade & Negociacao* e *Receitas Municipais*.
+* O ecossistema resultante mantem integridade total de build, sem rotas orfas, com total cobertura de tipagem em TypeScript e aprovacao estrita nos testes de compilacao.

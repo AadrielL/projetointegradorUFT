@@ -1,4 +1,4 @@
-# 🏛️ Apresentação Executiva do SITRIB — Evolução Completa das Sprints 1 a 4
+# ️ Apresentação Executiva do SITRIB — Evolução Completa das Sprints 1 a 4
 
 **Sistema de Inteligência Tributária (SITRIB) — Prefeitura de Palmas / SEFIN**  
 **Projeto Integrador: Inteligência Tributária e Engenharia de Software**  
@@ -8,7 +8,7 @@
 
 ---
 
-## 1. 🎤 Roteiro de Apresentação (Pitch do Projeto)
+## 1.  Roteiro de Apresentação (Pitch do Projeto)
 
 O SITRIB foi concebido para resolver um dos maiores problemas estruturais da gestão fazendária de Palmas: **a ineficiência na recuperação da Dívida Ativa e a injustiça fiscal na cobrança tributária**. 
 
@@ -24,7 +24,7 @@ flowchart LR
 
 ---
 
-## 2. 📊 Matriz Comparativa Sprint a Sprint
+## 2.  Matriz Comparativa Sprint a Sprint
 
 | Dimensão | Sprint 1 (Set/26) | Sprint 2 (Out/26) | Sprint 3 (Out-Nov/26) | Sprint 4 (Nov/26 - Final) |
 | :--- | :--- | :--- | :--- | :--- |
@@ -38,16 +38,16 @@ flowchart LR
 
 ---
 
-## 3. 📂 A Evolução da Arquitetura de Pastas (Antes vs. Depois)
+## 3.  A Evolução da Arquitetura de Pastas (Antes vs. Depois)
 
-### 🔴 O que existia no Início (Sprints 1 e 2)
+### O que existia no Início (Sprints 1 e 2)
 Um backend focado em demonstrar algoritmos didáticos, operando sobre um banco de arquivo local com poucos registros:
 * Arquivos soltos na raiz;
 * Um único arquivo `api.py` centralizando todas as rotas;
 * Banco `sitrib.db` (SQLite) sujeito a travamentos de concorrência (`database is locked`);
 * Mocks limitados a 4 devedores sem representatividade territorial.
 
-### 🟢 O que temos Agora (Sprint 4 — Arquitetura de Produção)
+### O que temos Agora (Sprint 4 — Arquitetura de Produção)
 Um ecossistema profissional em conformidade com as melhores práticas de Engenharia de Software:
 * **Orquestração Docker Compose Multi-Container:**
   * `sitrib-postgres`: Banco PostgreSQL 16 na porta `5432`.
@@ -61,7 +61,7 @@ Um ecossistema profissional em conformidade com as melhores práticas de Engenha
 
 ---
 
-## 4. 🔍 A Verdade Sobre os Dados: Da Simulação à Realidade Municipal
+## 4.  A Verdade Sobre os Dados: Da Simulação à Realidade Municipal
 
 Um dos maiores diferenciais metodológicos do projeto foi a postura investigativa e honesta da equipe sobre a origem dos dados:
 
@@ -85,7 +85,7 @@ A legislação brasileira (**Art. 198 do CTN — Sigilo Fiscal** e **Lei nº 13.
 
 ---
 
-## 5. 🤖 A Inteligência Artificial do SITRIB
+## 5.  A Inteligência Artificial do SITRIB
 
 O sistema opera com duas modalidades complementares de Inteligência Artificial:
 
@@ -107,7 +107,7 @@ O sistema opera com duas modalidades complementares de Inteligência Artificial:
 
 ---
 
-## 6. 🖥️ Guia para Demonstração Prática do MVP ao Vivo
+## 6. ️ Guia para Demonstração Prática do MVP ao Vivo
 
 Para demonstrar o sistema funcionando aos avaliadores:
 
@@ -131,13 +131,13 @@ Para demonstrar o sistema funcionando aos avaliadores:
 
 ---
 
-## 7. 📚 Índice de Documentos e Guias Detalhados
+## 7.  Índice de Documentos e Guias Detalhados
 
 | Guia / Documento | Descrição do Conteúdo |
 | :--- | :--- |
-| [📘 Guia da Sprint 1](file:///C:/Users/morai/projetointegradorUFT/docs/guias_sprints/Guia_Sprint_1.md) | Engenharia de Requisitos, MoSCoW, Papéis Ágeis e Esqueleto Python. |
-| [📘 Guia da Sprint 2](file:///C:/Users/morai/projetointegradorUFT/docs/guias_sprints/Guia_Sprint_2.md) | Estruturas de Dados em Memória (Hash, Heap, Grafo) e Persistência SQLite. |
-| [📘 Guia da Sprint 3](file:///C:/Users/morai/projetointegradorUFT/docs/guias_sprints/Guia_Sprint_3.md) | O Frontend React, a conexão com as APIs da Prefeitura e a Armadilha 5.4. |
-| [📘 Guia da Sprint 4](file:///C:/Users/morai/projetointegradorUFT/docs/guias_sprints/Guia_Sprint_4.md) | Machine Learning, Microsserviços com 4 Agentes, Gemini LLM e MVP Final. |
-| [🏗️ Arquitetura Antes vs. Depois](file:///C:/Users/morai/projetointegradorUFT/docs/arquitetura/arquitetura_antes_depois.md) | Mapeamento comparativo e detalhado das árvores de arquivos do projeto. |
-| [📋 Índice Geral da Documentação](file:///C:/Users/morai/projetointegradorUFT/docs/README.md) | Sumário navegável com links para todas as pastas técnicas e relatórios. |
+| [ Guia da Sprint 1](file:///C:/Users/morai/projetointegradorUFT/docs/guias_sprints/Guia_Sprint_1.md) | Engenharia de Requisitos, MoSCoW, Papéis Ágeis e Esqueleto Python. |
+| [ Guia da Sprint 2](file:///C:/Users/morai/projetointegradorUFT/docs/guias_sprints/Guia_Sprint_2.md) | Estruturas de Dados em Memória (Hash, Heap, Grafo) e Persistência SQLite. |
+| [ Guia da Sprint 3](file:///C:/Users/morai/projetointegradorUFT/docs/guias_sprints/Guia_Sprint_3.md) | O Frontend React, a conexão com as APIs da Prefeitura e a Armadilha 5.4. |
+| [ Guia da Sprint 4](file:///C:/Users/morai/projetointegradorUFT/docs/guias_sprints/Guia_Sprint_4.md) | Machine Learning, Microsserviços com 4 Agentes, Gemini LLM e MVP Final. |
+| [️ Arquitetura Antes vs. Depois](file:///C:/Users/morai/projetointegradorUFT/docs/arquitetura/arquitetura_antes_depois.md) | Mapeamento comparativo e detalhado das árvores de arquivos do projeto. |
+| [ Índice Geral da Documentação](file:///C:/Users/morai/projetointegradorUFT/docs/README.md) | Sumário navegável com links para todas as pastas técnicas e relatórios. |

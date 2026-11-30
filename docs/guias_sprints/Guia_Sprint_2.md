@@ -1,4 +1,4 @@
-# 📘 Guia de Apresentação — Sprint 2: Estruturas de Dados Avançadas & Persistência Relacional (SQLite)
+# Guia de Apresentação — Sprint 2: Estruturas de Dados Avançadas & Persistência Relacional (SQLite)
 
 **Sistema de Inteligência Tributária (SITRIB) — Projeto Integrador UFT**  
 **Período Oficial:** 20/09/2026 a 02/10/2026  
@@ -7,7 +7,7 @@
 
 ---
 
-## 1. 🎯 Objetivos Centrais da Sprint 2
+## 1.  Objetivos Centrais da Sprint 2
 
 A Sprint 2 marcou a transição de um esqueleto puramente teórico para um **motor de processamento tributário em memória com persistência em banco de dados relacional**:
 
@@ -23,7 +23,7 @@ A Sprint 2 marcou a transição de um esqueleto puramente teórico para um **mot
 
 ---
 
-## 2. 👥 Papéis e Contribuições da Equipe na Sprint 2
+## 2.  Papéis e Contribuições da Equipe na Sprint 2
 
 | Integrante | Papel Scrum | Principais Entregas na Sprint 2 |
 | :--- | :--- | :--- |
@@ -34,7 +34,7 @@ A Sprint 2 marcou a transição de um esqueleto puramente teórico para um **mot
 
 ---
 
-## 3. 📜 Relação de Commits e Autoria da Sprint 2
+## 3.  Relação de Commits e Autoria da Sprint 2
 
 Abaixo estão os commits fundamentais registrados na Sprint 2:
 
@@ -54,7 +54,7 @@ Abaixo estão os commits fundamentais registrados na Sprint 2:
 
 ---
 
-## 4. 📂 Parecer da Arquitetura de Pastas (Antes vs. Depois da Sprint 2)
+## 4.  Parecer da Arquitetura de Pastas (Antes vs. Depois da Sprint 2)
 
 ```text
 projetointegradorUFT/  (Evolução da Sprint 2 — Outubro/2026)
@@ -67,7 +67,7 @@ projetointegradorUFT/  (Evolução da Sprint 2 — Outubro/2026)
 │   └── mock_data.py                  # Dicionários de seeds simuladas piloto
 ├── src/
 │   ├── main.py                       # Orquestrador executivo demonstrando Hash, Heap e Grafo
-│   ├── estruturas/                   # 📌 NOVO PACOTE: Estruturas de Dados em Memória
+│   ├── estruturas/                   #  NOVO PACOTE: Estruturas de Dados em Memória
 │   │   ├── fila_cobranca.py          # Max-Heap O(log n) para ordenação de débitos
 │   │   ├── grafo.py                  # Grafo de relacionamentos Contribuinte-Imóvel-Processo
 │   │   └── tabela_hash.py            # Tabela Hash O(1) com encadeamento
@@ -84,7 +84,7 @@ projetointegradorUFT/  (Evolução da Sprint 2 — Outubro/2026)
 
 ---
 
-## 5. 💡 Discussões Levantadas na Equipe
+## 5.  Discussões Levantadas na Equipe
 
 1. **Por que implementar Tabela Hash e Heap do zero se o Python já tem `dict` e `heapq`?**
    * *Discussão:* A disciplina exigia a demonstração formal das estruturas de dados e sua aplicação prática a problemas reais da gestão pública.
@@ -98,7 +98,7 @@ projetointegradorUFT/  (Evolução da Sprint 2 — Outubro/2026)
 
 ---
 
-## 6. 📊 A Realidade dos Dados no Sprint 2: Os Dados Eram Reais?
+## 6.  A Realidade dos Dados no Sprint 2: Os Dados Eram Reais?
 
 * **Situação Factual:** **Os dados eram 100% MOCK (Simulados).**
 * **Composição das Seeds (`seeds/mock_data.py`):**
@@ -112,8 +112,8 @@ projetointegradorUFT/  (Evolução da Sprint 2 — Outubro/2026)
 
 ---
 
-## 7. ⏭️ Transição e Ponte para o Sprint 3
+## 7. ️ Transição e Ponte para o Sprint 3
 
 * **O Desafio do Próximo Ciclo:** Desenvolver uma interface web completa (Frontend) para visualização e partir para a **extração ao vivo das APIs da Prefeitura de Palmas e Censo do IBGE**, iniciando o saneamento real dos dados orçamentários.
 
-> 👉 **Continuação:** Veja a evolução detalhada no documento [`Guia_Sprint_3.md`](file:///C:/Users/morai/projetointegradorUFT/docs/guias_sprints/Guia_Sprint_3.md).
+>  **Continuação:** Veja a evolução detalhada no documento [`Guia_Sprint_3.md`](file:///C:/Users/morai/projetointegradorUFT/docs/guias_sprints/Guia_Sprint_3.md).

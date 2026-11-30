@@ -1,4 +1,4 @@
-# 📘 Guia de Apresentação — Sprint 3: O Frontend, a Conexão com as APIs da Prefeitura & a Crise dos Dados
+# Guia de Apresentação — Sprint 3: O Frontend, a Conexão com as APIs da Prefeitura & a Crise dos Dados
 
 **Sistema de Inteligência Tributária (SITRIB) — Projeto Integrador UFT**  
 **Período Oficial:** 18/10/2026 a 05/11/2026  
@@ -7,7 +7,7 @@
 
 ---
 
-## 1. 🎯 Objetivos Centrais da Sprint 3
+## 1.  Objetivos Centrais da Sprint 3
 
 A Sprint 3 representou a **maior virada técnica e metodológica de todo o projeto**. A equipe enfrentou dois desafios monumentais:
 1. **Desenvolvimento e Lançamento do Frontend Web:**
@@ -18,7 +18,7 @@ A Sprint 3 representou a **maior virada técnica e metodológica de todo o proje
 
 ---
 
-## 2. 👥 Papéis e Contribuições da Equipe na Sprint 3
+## 2.  Papéis e Contribuições da Equipe na Sprint 3
 
 | Integrante | Papel Scrum | Entregas Críticas na Sprint 3 |
 | :--- | :--- | :--- |
@@ -30,7 +30,7 @@ A Sprint 3 representou a **maior virada técnica e metodológica de todo o proje
 
 ---
 
-## 3. 📜 Relação de Commits e Autoria da Sprint 3
+## 3.  Relação de Commits e Autoria da Sprint 3
 
 | Hash | Data | Autor | Mensagem do Commit | O que foi entregue |
 | :---: | :---: | :--- | :--- | :--- |
@@ -44,7 +44,7 @@ A Sprint 3 representou a **maior virada técnica e metodológica de todo o proje
 
 ---
 
-## 4. 📂 Parecer da Arquitetura de Pastas (A Chegada do Frontend e da Coleta)
+## 4.  Parecer da Arquitetura de Pastas (A Chegada do Frontend e da Coleta)
 
 A arquitetura do projeto expandiu-se com a introdução de camadas de extração em lote e da aplicação web:
 
@@ -65,7 +65,7 @@ projetointegradorUFT/  (Evolução da Sprint 3 — Novembro/2026)
 │   │   └── features.py               # Engenharia de atributos e mascaramento LGPD
 │   └── estruturas/                   # Hash, Heap e Grafo (Sprint 2)
 │
-└── sitrib-frontend/                  # 📌 NOVO REPOSITÓRIO: Aplicação Web
+└── sitrib-frontend/                  #  NOVO REPOSITÓRIO: Aplicação Web
     ├── package.json                  # Dependências React 18, Vite, Lucide Icons, Tailwind CSS
     └── src/
         ├── App.tsx                   # Roteamento de abas e contexto de sessão
@@ -82,7 +82,7 @@ projetointegradorUFT/  (Evolução da Sprint 3 — Novembro/2026)
 
 ---
 
-## 5. 🔍 A Grande Investigação: Os Dados Eram Reais ou Não? O que Foi Feito?
+## 5.  A Grande Investigação: Os Dados Eram Reais ou Não? O que Foi Feito?
 
 A questão dos dados foi o tópico mais crítico debatido pela equipe. Eis a verdade documental e fática:
 
@@ -111,8 +111,8 @@ Por que a Prefeitura não fornecia dívidas individuais com CPF de pessoas físi
 
 ---
 
-## 6. ⏭️ Transição e Ponte para o Sprint 4
+## 6. ️ Transição e Ponte para o Sprint 4
 
 * **Gargalo Identificado ao Final da Sprint 3:** O banco SQLite local estava sofrendo com *locks* de leitura/escrita simultânea (`database is locked`), a interface React precisava de mapas territoriais dinâmicos e faltavam os **modelos preditivos de Machine Learning** e **Agentes Inteligentes de IA Generativa** para fechar o MVP.
 
-> 👉 **Continuação:** Veja a evolução detalhada no documento [`Guia_Sprint_4.md`](file:///C:/Users/morai/projetointegradorUFT/docs/guias_sprints/Guia_Sprint_4.md).
+>  **Continuação:** Veja a evolução detalhada no documento [`Guia_Sprint_4.md`](file:///C:/Users/morai/projetointegradorUFT/docs/guias_sprints/Guia_Sprint_4.md).

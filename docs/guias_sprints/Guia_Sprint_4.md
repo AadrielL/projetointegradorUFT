@@ -1,4 +1,4 @@
-# 📘 Guia de Apresentação — Sprint 4: Machine Learning, Microsserviços com Agentes Estritos, LLM Gemini & MVP
+# Guia de Apresentação — Sprint 4: Machine Learning, Microsserviços com Agentes Estritos, LLM Gemini & MVP
 
 **Sistema de Inteligência Tributária (SITRIB) — Projeto Integrador UFT**  
 **Período Oficial:** 05/11/2026 a 28/11/2026  
@@ -7,7 +7,7 @@
 
 ---
 
-## 1. 🎯 Objetivos Centrais da Sprint 4
+## 1.  Objetivos Centrais da Sprint 4
 
 A Sprint 4 consolidou o produto final entregável do Projeto Integrador: o **MVP Completo do SITRIB**, unindo Ciência de Dados, Modelos Preditivos de Machine Learning, Arquitetura de Microsserviços e Inteligência Artificial Generativa real:
 
@@ -31,7 +31,7 @@ A Sprint 4 consolidou o produto final entregável do Projeto Integrador: o **MVP
 
 ---
 
-## 2. 👥 Papéis e Contribuições da Equipe na Sprint 4
+## 2.  Papéis e Contribuições da Equipe na Sprint 4
 
 | Integrante | Papel Scrum | Entregas Oficiais da Sprint 4 |
 | :--- | :--- | :--- |
@@ -42,7 +42,7 @@ A Sprint 4 consolidou o produto final entregável do Projeto Integrador: o **MVP
 
 ---
 
-## 3. 📜 Relação de Commits e Autoria da Sprint 4
+## 3.  Relação de Commits e Autoria da Sprint 4
 
 | Hash | Data | Autor | Mensagem do Commit | O que foi entregue |
 | :---: | :---: | :--- | :--- | :--- |
@@ -59,7 +59,7 @@ A Sprint 4 consolidou o produto final entregável do Projeto Integrador: o **MVP
 
 ---
 
-## 4. 📂 Parecer da Arquitetura de Pastas: O Estado da Arte no Sprint 4
+## 4.  Parecer da Arquitetura de Pastas: O Estado da Arte no Sprint 4
 
 A arquitetura final do projeto reflete um ecossistema desacoplado em microsserviços conteinerizados:
 
@@ -78,22 +78,22 @@ projetointegradorUFT/  (Sprint 4 — Versão Final de Produção)
 ├── src/
 │   ├── api.py                               # API Gateway central (FastAPI)
 │   ├── database.py                          # Conexão SQLAlchemy com pool no PostgreSQL
-│   ├── apis/                                # 📌 4 MICROSSERVIÇOS COM SEUS AGENTES ESTRITOS
+│   ├── apis/                                #  4 MICROSSERVIÇOS COM SEUS AGENTES ESTRITOS
 │   │   ├── auth_api/                        # Microsserviço 1: Auth & Governança
-│   │   │   └── agente_guardiao_lgpd.py      # 🛡️ Agente Guardião LGPD (Blind Inference)
+│   │   │   └── agente_guardiao_lgpd.py      # ️ Agente Guardião LGPD (Blind Inference)
 │   │   ├── tributario_api/                  # Microsserviço 2: Dossiê e Fila
-│   │   │   └── agente_auditor_tributario.py # 🏛️ Agente Auditor Tributário (Max-Heap)
+│   │   │   └── agente_auditor_tributario.py # ️ Agente Auditor Tributário (Max-Heap)
 │   │   ├── transparencia_coleta_api/        # Microsserviço 3: Orçamento Real
-│   │   │   └── agente_inspetor_orcamento.py # 📊 Agente Inspetor do Orçamento (Anti-Armadilha 5.4)
+│   │   │   └── agente_inspetor_orcamento.py #  Agente Inspetor do Orçamento (Anti-Armadilha 5.4)
 │   │   └── ia_predicao_api/                 # Microsserviço 4: Modelos e Chatbot
-│   │       └── agente_capacidade_fairness.py# ⚖️ Agente Capacidade & Raciocínio ReAct
+│   │       └── agente_capacidade_fairness.py# ️ Agente Capacidade & Raciocínio ReAct
 │   ├── services/
 │   │   ├── gemini_service.py                # Integração com API Oficial Google Gemini LLM
 │   │   ├── orquestrador_agentes_service.py  # Orquestrador com Least Privilege Tool-Calling
 │   │   └── predicao_service.py              # Invocação do modelo serializado .joblib
 │   └── repositories/
 │       └── postgres_repository.py           # Repositório PostgreSQL com consultas analíticas
-└── sitrib-frontend/                         # 📌 FRONTEND MVP INTEGRADO
+└── sitrib-frontend/                         #  FRONTEND MVP INTEGRADO
     ├── src/
     │   ├── components/
     │   │   ├── MapaPalmasReal.tsx           # Mapa Geoespacial Interativo com Leaflet
@@ -108,7 +108,7 @@ projetointegradorUFT/  (Sprint 4 — Versão Final de Produção)
 
 ---
 
-## 5. 🤖 Como Opera o Agente com a LLM Real (Sem Fallback Estático)
+## 5.  Como Opera o Agente com a LLM Real (Sem Fallback Estático)
 
 Diferente de versões intermediárias que usavam frases fixas com `if/else`, a versão final da Sprint 4 conecta-se à **API Oficial do Google Gemini** (`gemini-3.5-flash-lite`):
 
@@ -124,7 +124,7 @@ Diferente de versões intermediárias que usavam frases fixas com `if/else`, a v
 
 ---
 
-## 6. 📊 O Estado dos Dados no Sprint 4: 100% Higienizado e Auditável
+## 6.  O Estado dos Dados no Sprint 4: 100% Higienizado e Auditável
 
 A base de dados foi submetida a um script rigoroso de validação (`scripts/validar_e_repopular_banco.py`):
 * **Zero Valores Negativos:** Nenhum lançamento com encargos ou tributos abaixo de zero.
@@ -134,8 +134,8 @@ A base de dados foi submetida a um script rigoroso de validação (`scripts/vali
 
 ---
 
-## 7. 🏁 Conclusão da Sprint 4
+## 7.  Conclusão da Sprint 4
 
 O SITRIB entrega um **MVP de Inteligência Tributária completo, funcional e demonstrável ao vivo**, atendendo a 100% dos requisitos funcionais (RF01 a RF11), não-funcionais (RNF01 a RNF05) e entregáveis oficiais da disciplina (E1 a E4).
 
-> 👉 **Visão Geral e Roteiro de Apresentação:** Consulte o documento [`Apresentacao_Geral_Sprints.md`](file:///C:/Users/morai/projetointegradorUFT/docs/guias_sprints/Apresentacao_Geral_Sprints.md).
+>  **Visão Geral e Roteiro de Apresentação:** Consulte o documento [`Apresentacao_Geral_Sprints.md`](file:///C:/Users/morai/projetointegradorUFT/docs/guias_sprints/Apresentacao_Geral_Sprints.md).

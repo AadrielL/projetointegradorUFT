@@ -1,4 +1,4 @@
-# 🛡️ RELATÓRIO DE IMPACTO ALGORÍTMICO (RIA)
+# ️ RELATÓRIO DE IMPACTO ALGORÍTMICO (RIA)
 ## Avaliação de Ética, Proteção de Dados (LGPD) e Justiça Fiscal (Fairness)
 **Universidade Federal do Tocantins (UFT) — Bacharelado Interdisciplinar em Inteligência Artificial (BIINAR)**  
 **Eixo II — Projeto Integrador: Inteligência Tributária (SEFIN Palmas) | Módulo 7: Governança e Ética**  

@@ -1,4 +1,4 @@
-# 📊 SITRIB — Relatório Integrado do Ecossistema Tributário
+# SITRIB — Relatório Integrado do Ecossistema Tributário
 
 **Data da Geração:** 2026-10-20 20:41:45  
 **Município Alvo:** Palmas/TO  
@@ -6,7 +6,7 @@
 
 ---
 
-## 1. 🌐 Diagnóstico de Conectividade e Auditoria das APIs
+## 1.  Diagnóstico de Conectividade e Auditoria das APIs
 
 | Serviço / Endpoint | URL Base | Status / Código | Modo de Coleta |
 | :--- | :--- | :---: | :---: |
@@ -18,7 +18,7 @@
 
 ---
 
-## 2. 💰 Indicadores Gerais da Dívida Ativa
+## 2.  Indicadores Gerais da Dívida Ativa
 
 - **Volume Total Devido:** `R$ 32,431.25`
 - **Quantidade de Títulos/Débitos:** `4`
@@ -42,7 +42,7 @@
 
 ---
 
-## 3. 🚨 Fila de Prioridade de Cobrança (Max-Heap)
+## 3.  Fila de Prioridade de Cobrança (Max-Heap)
 
 Maiores devedores priorizados pelo sistema:
 
@@ -55,7 +55,7 @@ Maiores devedores priorizados pelo sistema:
 
 ---
 
-## 4. 📈 Cruzamento Socioeconômico com o IBGE
+## 4.  Cruzamento Socioeconômico com o IBGE
 
 - **Renda Média Domiciliar (Palmas/TO):** `R$ 3,250.50`
 - **População Estimada:** `313,349 habitantes`
@@ -64,6 +64,6 @@ Maiores devedores priorizados pelo sistema:
 
 ---
 
-## 5. 🔒 Conformidade LGPD
+## 5.  Conformidade LGPD
 
 Conforme estabelecido em `docs/integracao_prefeitura.md` e `src/transformacao/features.py`, as exportações analíticas preservam o sigilo fiscal e mascaram os números de CPF/CNPJ, e-mail e telefone antes de qualquer publicação ou persistência externa.

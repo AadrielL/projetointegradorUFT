@@ -1,4 +1,4 @@
-# 📘 Guia de Apresentação — Sprint 5: Governança, Ética em Dados, Model Card, Fairness e Proteção do IPTU Social
+# Guia de Apresentação — Sprint 5: Governança, Ética em Dados, Model Card, Fairness e Proteção do IPTU Social
 
 **Sistema de Inteligência Tributária (SITRIB) — Projeto Integrador UFT**  
 **Módulo Âncora:** Módulo 7 — Ética em Dados, Impactos Sociais e LGPD  
@@ -9,7 +9,7 @@
 
 ---
 
-## 1. 🎯 Objetivos Centrais da Sprint 5
+## 1.  Objetivos Centrais da Sprint 5
 
 A Sprint 5 constitui o **fechamento ético, regulatório e humanístico de todo o Eixo II**. Conforme as diretrizes da coordenação, *"IA que decide sobre cidadãos precisa ser transparente, justa e contestável — por lei e por princípio. É o RIA que transforma o MVP em algo que uma prefeitura poderia de fato adotar"*.
 
@@ -31,7 +31,7 @@ A equipe concentrou esforços em quatro pilares inegociáveis:
 
 ---
 
-## 2. 👥 Papéis e Contribuições da Equipe na Sprint 5
+## 2.  Papéis e Contribuições da Equipe na Sprint 5
 
 | Integrante | Papel Scrum | Entregas Oficiais da Sprint 5 |
 | :--- | :--- | :--- |
@@ -43,7 +43,7 @@ A equipe concentrou esforços em quatro pilares inegociáveis:
 
 ---
 
-## 3. 🛡️ O Que Foi Implementado na Prática
+## 3. ️ O Que Foi Implementado na Prática
 
 ### 3.1. Proteção do IPTU Social no Código (E3)
 No microsserviço tributário (`src/apis/tributario_api/router.py`), a geração da fila de execução fiscal Max-Heap possui um guardrail mandatório:
@@ -65,25 +65,25 @@ if eh_iptu_social:
 
 ---
 
-## 4. 📂 Organização dos Artefatos de Governança na Pasta `/docs`
+## 4.  Organização dos Artefatos de Governança na Pasta `/docs`
 
 ```text
 projetointegradorUFT/docs/
-├── MODEL_CARD.md                     # 📌 E1: Model Card no padrão Mitchell et al. (2019)
-├── RELATORIO_IMPACTO_ALGORITMICO.md  # 📌 E2: Relatório de Impacto Algorítmico (4 seções)
+├── MODEL_CARD.md                     #  E1: Model Card no padrão Mitchell et al. (2019)
+├── RELATORIO_IMPACTO_ALGORITMICO.md  #  E2: Relatório de Impacto Algorítmico (4 seções)
 ├── RIA.md                            # Cópia de conveniência do RIA
 ├── relatorios_tecnicos/
 │   ├── MODEL_CARD.md                 # Versão técnica detalhada
 │   └── RELATORIO_IMPACTO_ALGORITMICO.md
 └── guias_sprints/
-    ├── Guia_Sprint_5.md              # 📌 E4: Este documento de consolidação da Sprint 5
-    ├── Guia_Sprint5_Adriel_Morais.pdf# 📌 PDF Oficial da Sprint 5 (salvo também em Downloads)
+    ├── Guia_Sprint_5.md              #  E4: Este documento de consolidação da Sprint 5
+    ├── Guia_Sprint5_Adriel_Morais.pdf#  PDF Oficial da Sprint 5 (salvo também em Downloads)
     └── gerar_pdf_sprint5.py          # Script de geração do PDF via ReportLab
 ```
 
 ---
 
-## 5. 🎯 Conclusão do Projeto Integrador
+## 5.  Conclusão do Projeto Integrador
 
 Com a finalização da Sprint 5, o **SITRIB** cumpre com louvor todos os requisitos acadêmicos e técnicos do Bacharelado em Inteligência Artificial da UFT:
 * **Sprint 1:** Arquitetura MVC inicial e levantamento de requisitos com a SEFIN.

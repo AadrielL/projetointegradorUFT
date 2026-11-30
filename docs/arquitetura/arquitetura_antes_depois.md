@@ -8,7 +8,7 @@
 ## 1. Comparativo da Arquitetura de Pastas: Antes vs. Depois (Com Agentes, Microsserviços e Frontend)
 
 ````carousel
-### 🔴 ANTES (Sem Agentes Estritos, Sem Microsserviços e Sem Tela dos 182k Registros)
+### ANTES (Sem Agentes Estritos, Sem Microsserviços e Sem Tela dos 182k Registros)
 
 ```text
 projetointegradorUFT/
@@ -44,7 +44,7 @@ projetointegradorUFT/
 
 <!-- slide -->
 
-### 🟢 DEPOIS (Microsserviços `src/apis/` + Agentes Estritos em cada Pasta + PostgreSQL 182k+ + Nova Aba no Frontend)
+### DEPOIS (Microsserviços `src/apis/` + Agentes Estritos em cada Pasta + PostgreSQL 182k+ + Nova Aba no Frontend)
 
 ```text
 projetointegradorUFT/
@@ -59,26 +59,26 @@ projetointegradorUFT/
 │   ├── api.py                               # API Gateway que une os 4 Microsserviços de src/apis/
 │   ├── database.py                          # Pool SQLAlchemy + Psycopg2 conectado ao PostgreSQL
 │   │
-│   ├── apis/                                # 📌 PASTAS DE MICROSSERVIÇOS + AGENTES ESTRITOS DE CADA DOMÍNIO
+│   ├── apis/                                #  PASTAS DE MICROSSERVIÇOS + AGENTES ESTRITOS DE CADA DOMÍNIO
 │   │   ├── deps.py                          # Injeção de dependências RBAC e conexão PostgreSQL
 │   │   ├── auth_api/                        # [Microsserviço 1 - Porta 8001]
 │   │   │   ├── router.py                    # Rotas de Login CPF/Senha, RBAC e Sandbox Gov.br
-│   │   │   ├── agente_guardiao_lgpd.py      # 🛡️ AGENTE 1: Guardião de Identidade, Mascaramento PII e Trava LGPD
+│   │   │   ├── agente_guardiao_lgpd.py      # ️ AGENTE 1: Guardião de Identidade, Mascaramento PII e Trava LGPD
 │   │   │   └── Dockerfile
 │   │   ├── tributario_api/                  # [Microsserviço 2 - Porta 8002]
 │   │   │   ├── router.py                    # Rotas de Dossiê CPF/CCI, Fila Max-Heap, Simulador e KPIs
-│   │   │   ├── agente_auditor_tributario.py # 🏛️ AGENTE 2: Auditor Estrito de IPTU & ISSQN (Tools: Heap, CCI, Alíquota)
+│   │   │   ├── agente_auditor_tributario.py # ️ AGENTE 2: Auditor Estrito de IPTU & ISSQN (Tools: Heap, CCI, Alíquota)
 │   │   │   └── Dockerfile
 │   │   ├── transparencia_coleta_api/        # [Microsserviço 3 - Porta 8003]
 │   │   │   ├── router.py                    # Rotas Paginadas das Receitas 182k+, Coleta Dual e Auditoria
-│   │   │   ├── agente_inspetor_orcamento.py # 📊 AGENTE 3: Inspetor Orçamentário (Tools: Receitas 182k, Anti-Armadilha 5.4)
+│   │   │   ├── agente_inspetor_orcamento.py #  AGENTE 3: Inspetor Orçamentário (Tools: Receitas 182k, Anti-Armadilha 5.4)
 │   │   │   └── Dockerfile
 │   │   └── ia_predicao_api/                 # [Microsserviço 4 - Porta 8004]
 │   │       ├── router.py                    # Rotas de Predição ML, Capacidade Contributiva e Parecer dos Agentes
-│   │       ├── agente_capacidade_fairness.py# ⚖️ AGENTE 4: Modelo Quem Pode/Não Pode Pagar + Anti-Viés (Fairness/LGPD)
+│   │       ├── agente_capacidade_fairness.py# ️ AGENTE 4: Modelo Quem Pode/Não Pode Pagar + Anti-Viés (Fairness/LGPD)
 │   │       └── Dockerfile
 │   │
-│   ├── repositories/                        # 📌 CAMADA DE REPOSITÓRIO E LINKS DE DEPLOY
+│   ├── repositories/                        #  CAMADA DE REPOSITÓRIO E LINKS DE DEPLOY
 │   │   ├── endpoints_registry.py            # Catálogo onde você cola o link de cada pasta de src/apis/ quando subir no ar
 │   │   └── postgres_repository.py           # Queries SQL paginadas, Batch Insert 182k+ e agregações sem dupla contagem
 │   │
@@ -87,7 +87,7 @@ projetointegradorUFT/
 │   └── services/
 │       └── orquestrador_agentes_service.py  # Orquestra os 4 Agentes garantindo menor privilégio e auditoria LGPD
 │
-└── frontend/                                # 📌 FRONTEND SITRIB CONCILIADO COM A NOVA ARQUITETURA
+└── frontend/                                #  FRONTEND SITRIB CONCILIADO COM A NOVA ARQUITETURA
     ├── Dockerfile                           # Container Node 22 / Vite
     └── src/
         ├── types/
@@ -100,7 +100,7 @@ projetointegradorUFT/
             ├── Dashboard.tsx                # Exibe status PostgreSQL, total de receitas reais (182k+) e atalho aos Agentes
             ├── FilaCobrancaView.tsx         # Integra botão "Avaliar Capacidade & Fairness (Agente IA)" em cada devedor
             ├── PredicaoMLView.tsx           # Exibe o Modelo Quem Pode/Não Pode Pagar + Selo Anti-Viés LGPD
-            └── TransparenciaAgentesView.tsx # 🌟 NOVA PÁGINA: Explorador 182k+ (IPTU/ISSQN) + Painel dos 4 Agentes Estritos
+            └── TransparenciaAgentesView.tsx #  NOVA PÁGINA: Explorador 182k+ (IPTU/ISSQN) + Painel dos 4 Agentes Estritos
 ```
 ````
 
@@ -123,22 +123,22 @@ flowchart LR
 
         subgraph MS1["1. src/apis/auth_api/"]
             R1["router.py"]
-            AG1["agente_guardiao_lgpd.py\n🔒 Tools Estritas:\n• validar_acesso_cpf_rbac()\n• mascarar_documento_lgpd()"]
+            AG1["agente_guardiao_lgpd.py\n Tools Estritas:\n• validar_acesso_cpf_rbac()\n• mascarar_documento_lgpd()"]
         end
 
         subgraph MS2["2. src/apis/tributario_api/"]
             R2["router.py"]
-            AG2["agente_auditor_tributario.py\n🏛️ Tools Estritas:\n• consultar_fila_iptu_issqn()\n• inspecionar_dossie_cci()"]
+            AG2["agente_auditor_tributario.py\n️ Tools Estritas:\n• consultar_fila_iptu_issqn()\n• inspecionar_dossie_cci()"]
         end
 
         subgraph MS3["3. src/apis/transparencia_coleta_api/"]
             R3["router.py"]
-            AG3["agente_inspetor_orcamento.py\n📊 Tools Estritas:\n• buscar_receitas_182k_por_tributo()\n• auditar_dupla_contagem_5_4()"]
+            AG3["agente_inspetor_orcamento.py\n Tools Estritas:\n• buscar_receitas_182k_por_tributo()\n• auditar_dupla_contagem_5_4()"]
         end
 
         subgraph MS4["4. src/apis/ia_predicao_api/"]
             R4["router.py"]
-            AG4["agente_capacidade_fairness.py\n⚖️ Tools Estritas:\n• avaliar_quem_pode_pagar()\n• mitigar_vies_renda_ibge()"]
+            AG4["agente_capacidade_fairness.py\n️ Tools Estritas:\n• avaliar_quem_pode_pagar()\n• mitigar_vies_renda_ibge()"]
         end
 
         PG[("PostgreSQL 16 (sitrib)\n• contribuinte, imovel, divida, processo\n• prefeitura_receitas (182.808+ linhas)\n• prefeitura_historico_api_antiga")]

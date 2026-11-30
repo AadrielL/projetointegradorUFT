@@ -16,7 +16,11 @@ from src.services.predicao_service import ServicoPredicao
 from src.services.govbr_service import GovBrOAuthService
 from src.models.usuario import Perfil, Usuario
 
-banco = RepositorioPostgreSQL()
+try:
+    banco = RepositorioPostgreSQL()
+except Exception:
+    from src.repositories.sqlite_repository import RepositorioSQLite
+    banco = RepositorioSQLite()
 busca_service = BuscaService(repositorio=banco)
 auth_service = ServicoAutenticacao()
 predicao_service = ServicoPredicao()
