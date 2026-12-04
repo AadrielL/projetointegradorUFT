@@ -1,5 +1,8 @@
 # Sistema Integrado de Inteligencia Tributaria (SITRIB)
 
+> **🌐 Aplicação Online em Produção (Frontend / Portfólio):** https://sitrib-novo.srv2141829.hstgr.cloud/  
+> **📘 Documentação Final e Portfólio Consolidado (Sprints 1–5):** [`docs/DOCUMENTACAO_FINAL_PORTFOLIO_SITRIB.md`](./docs/DOCUMENTACAO_FINAL_PORTFOLIO_SITRIB.md) | [`docs/DOCUMENTACAO_FINAL_PORTFOLIO_SITRIB.pdf`](./docs/DOCUMENTACAO_FINAL_PORTFOLIO_SITRIB.pdf)
+
 Projeto desenvolvido para a disciplina de Projeto Integrador do curso de Inteligencia Artificial da Universidade Federal do Tocantins (UFT), aplicando Engenharia de Requisitos, Metodologias Ageis (Scrum), Estruturas de Dados Avancadas, Engenharia de Dados (ETL), Machine Learning Preditivo, Modelos de Linguagem (LLM) com Ciclo ReAct e Governanca Etica de Dados (LGPD).
 
 ---
@@ -14,7 +17,8 @@ Projeto desenvolvido para a disciplina de Projeto Integrador do curso de Intelig
 | Rayssa de Oliveira Santos | 2026111525 | @rayssa-oliveira05 | rayssa.oliveira@mail.uft.edu.br | Desenvolvedora |
 | Samuel Jaco | - | @samueljaco | - | Integrante Convidado |
 
-* **Repositorio Oficial do Backend e Sistema:** https://github.com/gabriellopes25-ribeiro/projetointegradorUFT  
+* **Aplicacao Web / Portfolio Online em Producao (Frontend):** https://sitrib-novo.srv2141829.hstgr.cloud/  
+* **Repositorio Oficial do Backend e Sistema:** https://github.com/gabriellopes25-ribeiro/projetointegradorUFT *(fork sincronizado do PO: https://github.com/AadrielL/projetointegradorUFT)*  
 * **Repositorio Desacoplado do Frontend:** https://github.com/AadrielL/sitrib-frontend  
 * **Instituicao:** Universidade Federal do Tocantins (UFT) — Campus Universitario de Palmas  
 * **Coordenacao Academica:** Prof. Dr. David Nadler Prata  
@@ -291,17 +295,20 @@ projetointegradorUFT/
 
 Para aprofundamento nos modulos e entregas especificas, consulte a documentacao dedicada na pasta `docs/`:
 
+* **Documentacao Final e Portfolio Consolidado (Sprints 1 a 5):**
+  * [Documentacao Final Consolidada (Markdown)](./docs/DOCUMENTACAO_FINAL_PORTFOLIO_SITRIB.md)
+  * [Documentacao Final Consolidada (PDF Institucional)](./docs/DOCUMENTACAO_FINAL_PORTFOLIO_SITRIB.pdf)
 * **Governanca e Modelos:**
-  * [Model Card Oficial do Classificador](file:///C:/Users/morai/projetointegradorUFT/docs/MODEL_CARD.md)
-  * [Relatorio de Impacto Algoritmico (RIA)](file:///C:/Users/morai/projetointegradorUFT/docs/RELATORIO_IMPACTO_ALGORITMICO.md)
+  * [Model Card Oficial do Classificador](./docs/MODEL_CARD.md)
+  * [Relatorio de Impacto Algoritmico (RIA)](./docs/RELATORIO_IMPACTO_ALGORITMICO.md)
 * **Guias Executivos de Cada Sprint:**
-  * [Guia de Apresentacao da Sprint 1](file:///C:/Users/morai/projetointegradorUFT/docs/guias_sprints/Guia_Sprint_1.md)
-  * [Guia de Apresentacao da Sprint 2](file:///C:/Users/morai/projetointegradorUFT/docs/guias_sprints/Guia_Sprint_2.md)
-  * [Guia de Apresentacao da Sprint 3](file:///C:/Users/morai/projetointegradorUFT/docs/guias_sprints/Guia_Sprint_3.md)
-  * [Guia de Apresentacao da Sprint 4](file:///C:/Users/morai/projetointegradorUFT/docs/guias_sprints/Guia_Sprint_4.md)
-  * [Guia de Apresentacao da Sprint 5](file:///C:/Users/morai/projetointegradorUFT/docs/guias_sprints/Guia_Sprint_5.md)
-  * [Roteiro Geral Consolidado das Sprints](file:///C:/Users/morai/projetointegradorUFT/docs/guias_sprints/Apresentacao_Geral_Sprints.md)
+  * [Guia de Apresentacao da Sprint 1](./docs/guias_sprints/Guia_Sprint_1.md)
+  * [Guia de Apresentacao da Sprint 2](./docs/guias_sprints/Guia_Sprint_2.md)
+  * [Guia de Apresentacao da Sprint 3](./docs/guias_sprints/Guia_Sprint_3.md)
+  * [Guia de Apresentacao da Sprint 4](./docs/guias_sprints/Guia_Sprint_4.md)
+  * [Guia de Apresentacao da Sprint 5](./docs/guias_sprints/Guia_Sprint_5.md)
+  * [Roteiro Geral Consolidado das Sprints](./docs/guias_sprints/Apresentacao_Geral_Sprints.md)
 * **Arquitetura e Requisitos:**
-  * [Comparativo Arquitetural Antes vs Depois](file:///C:/Users/morai/projetointegradorUFT/docs/arquitetura/arquitetura_antes_depois.md)
-  * [Manual Pratico do Sistema](file:///C:/Users/morai/projetointegradorUFT/docs/MANUAL_SISTEMA_PRATICO.md)
-  * [Explicacao Detalhada do Sistema e Componentes](file:///C:/Users/morai/projetointegradorUFT/docs/EXPLICACAO_DETALHADA_DO_SISTEMA.md)
+  * [Comparativo Arquitetural Antes vs Depois](./docs/arquitetura/arquitetura_antes_depois.md)
+  * [Manual Pratico do Sistema](./docs/MANUAL_SISTEMA_PRATICO.md)
+  * [Explicacao Detalhada do Sistema e Componentes](./docs/EXPLICACAO_DETALHADA_DO_SISTEMA.md)
